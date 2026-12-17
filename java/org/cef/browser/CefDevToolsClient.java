@@ -31,14 +31,7 @@ public class CefDevToolsClient implements AutoCloseable {
             @Override
             public void onDevToolsMethodResult(
                     CefBrowser browser, int messageId, boolean success, String result) {
-                CompletableFuture<String> future = getQueuedCommand(messageId);
-                if (success) {
-                    future.complete(result);
-                } else {
-                    future.completeExceptionally(
-                            new DevToolsException("DevTools method failed", result));
-                }
-                removeQueuedCommand(messageId);
+                onQueuedCommandResult(messageId, success, result);
             }
 
             @Override
@@ -67,12 +60,36 @@ public class CefDevToolsClient implements AutoCloseable {
         return registration_ == null;
     }
 
-    private CompletableFuture<String> getQueuedCommand(Integer messageId) {
-        return queuedCommands_.computeIfAbsent(messageId, key -> new CompletableFuture<>());
+    /**
+     * The result and the message id of a method come on different paths, in either order.
+     * The first of the two puts an entry for the id: the completed result, or the future that waits for it.
+     * The second takes the entry out, so no entry stays after both came.
+     */
+    private void onQueuedCommandResult(Integer messageId, boolean success, String result) {
+        CompletableFuture<String> future;
+        synchronized (queuedCommands_) {
+            future = queuedCommands_.remove(messageId);
+            if (future == null) {
+                future = new CompletableFuture<>();
+                queuedCommands_.put(messageId, future);
+            }
+        }
+        // Complete outside the lock: the dependents of a waiting future run in this call.
+        if (success) {
+            future.complete(result);
+        } else {
+            future.completeExceptionally(new DevToolsException("DevTools method failed", result));
+        }
     }
 
-    private void removeQueuedCommand(Integer messageId) {
-        queuedCommands_.remove(messageId);
+    private CompletableFuture<String> takeQueuedCommand(Integer messageId) {
+        synchronized (queuedCommands_) {
+            CompletableFuture<String> completed = queuedCommands_.remove(messageId);
+            if (completed != null) return completed;
+            CompletableFuture<String> waiting = new CompletableFuture<>();
+            queuedCommands_.put(messageId, waiting);
+            return waiting;
+        }
     }
 
     /**
@@ -114,9 +131,9 @@ public class CefDevToolsClient implements AutoCloseable {
         }
 
         if (browser_ instanceof CefBrowser_N)
-            return ((CefBrowser_N)browser_).executeDevToolsMethod(method, parametersAsJson).thenCompose(this::getQueuedCommand);
+            return ((CefBrowser_N)browser_).executeDevToolsMethod(method, parametersAsJson).thenCompose(this::takeQueuedCommand);
         if (browser_ instanceof RemoteBrowser)
-            return ((RemoteBrowser)browser_).executeDevToolsMethod(method, parametersAsJson).thenCompose(this::getQueuedCommand);
+            return ((RemoteBrowser)browser_).executeDevToolsMethod(method, parametersAsJson).thenCompose(this::takeQueuedCommand);
         throw new IllegalArgumentException("Unsupported browser type: " + browser_);
     }
 
