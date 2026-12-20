@@ -130,6 +130,11 @@ class ClientHandlersHandler : virtual public ClientHandlersIf {
     printf("DisplayHandler_OnTitleChange\n");
   }
 
+  void DisplayHandler_OnFaviconURLChange(const int32_t bid, const std::vector<std::string> & icon_urls) {
+    // Your implementation goes here
+    printf("DisplayHandler_OnFaviconURLChange\n");
+  }
+
   void DisplayHandler_OnFullscreenModeChange(const int32_t bid, const bool fullscreen) {
     // Your implementation goes here
     printf("DisplayHandler_OnFullscreenModeChange\n");

@@ -44,6 +44,7 @@ class ClientHandlersIf {
   virtual void LoadHandler_OnLoadError(const int32_t bid, const  ::thrift_codegen::RObject& frame, const int32_t errorCode, const std::string& errorText, const std::string& failedUrl) = 0;
   virtual void DisplayHandler_OnAddressChange(const int32_t bid, const  ::thrift_codegen::RObject& frame, const std::string& url) = 0;
   virtual void DisplayHandler_OnTitleChange(const int32_t bid, const std::string& title) = 0;
+  virtual void DisplayHandler_OnFaviconURLChange(const int32_t bid, const std::vector<std::string> & icon_urls) = 0;
   virtual void DisplayHandler_OnFullscreenModeChange(const int32_t bid, const bool fullscreen) = 0;
   virtual bool DisplayHandler_OnTooltip(const int32_t bid, const std::string& text) = 0;
   virtual void DisplayHandler_OnStatusMessage(const int32_t bid, const std::string& value) = 0;
@@ -198,6 +199,9 @@ class ClientHandlersNull : virtual public ClientHandlersIf {
     return;
   }
   void DisplayHandler_OnTitleChange(const int32_t /* bid */, const std::string& /* title */) override {
+    return;
+  }
+  void DisplayHandler_OnFaviconURLChange(const int32_t /* bid */, const std::vector<std::string> & /* icon_urls */) override {
     return;
   }
   void DisplayHandler_OnFullscreenModeChange(const int32_t /* bid */, const bool /* fullscreen */) override {
@@ -1957,6 +1961,54 @@ class ClientHandlers_DisplayHandler_OnTitleChange_pargs {
   virtual ~ClientHandlers_DisplayHandler_OnTitleChange_pargs() noexcept;
   const int32_t* bid;
   const std::string* title;
+
+  uint32_t write(::apache::thrift::protocol::TProtocol* oprot) const;
+
+};
+
+typedef struct _ClientHandlers_DisplayHandler_OnFaviconURLChange_args__isset {
+  _ClientHandlers_DisplayHandler_OnFaviconURLChange_args__isset() : bid(false), icon_urls(false) {}
+  bool bid :1;
+  bool icon_urls :1;
+} _ClientHandlers_DisplayHandler_OnFaviconURLChange_args__isset;
+
+class ClientHandlers_DisplayHandler_OnFaviconURLChange_args {
+ public:
+
+  ClientHandlers_DisplayHandler_OnFaviconURLChange_args(const ClientHandlers_DisplayHandler_OnFaviconURLChange_args&);
+  ClientHandlers_DisplayHandler_OnFaviconURLChange_args& operator=(const ClientHandlers_DisplayHandler_OnFaviconURLChange_args&);
+  ClientHandlers_DisplayHandler_OnFaviconURLChange_args() noexcept;
+
+  virtual ~ClientHandlers_DisplayHandler_OnFaviconURLChange_args() noexcept;
+  int32_t bid;
+  std::vector<std::string>  icon_urls;
+
+  _ClientHandlers_DisplayHandler_OnFaviconURLChange_args__isset __isset;
+
+  void __set_bid(const int32_t val);
+
+  void __set_icon_urls(const std::vector<std::string> & val);
+
+  bool operator == (const ClientHandlers_DisplayHandler_OnFaviconURLChange_args & rhs) const;
+  bool operator != (const ClientHandlers_DisplayHandler_OnFaviconURLChange_args &rhs) const {
+    return !(*this == rhs);
+  }
+
+  bool operator < (const ClientHandlers_DisplayHandler_OnFaviconURLChange_args & ) const;
+
+  uint32_t read(::apache::thrift::protocol::TProtocol* iprot);
+  uint32_t write(::apache::thrift::protocol::TProtocol* oprot) const;
+
+};
+
+
+class ClientHandlers_DisplayHandler_OnFaviconURLChange_pargs {
+ public:
+
+
+  virtual ~ClientHandlers_DisplayHandler_OnFaviconURLChange_pargs() noexcept;
+  const int32_t* bid;
+  const std::vector<std::string> * icon_urls;
 
   uint32_t write(::apache::thrift::protocol::TProtocol* oprot) const;
 
@@ -7086,6 +7138,8 @@ class ClientHandlersClient : virtual public ClientHandlersIf {
   void recv_DisplayHandler_OnAddressChange();
   void DisplayHandler_OnTitleChange(const int32_t bid, const std::string& title) override;
   void send_DisplayHandler_OnTitleChange(const int32_t bid, const std::string& title);
+  void DisplayHandler_OnFaviconURLChange(const int32_t bid, const std::vector<std::string> & icon_urls) override;
+  void send_DisplayHandler_OnFaviconURLChange(const int32_t bid, const std::vector<std::string> & icon_urls);
   void DisplayHandler_OnFullscreenModeChange(const int32_t bid, const bool fullscreen) override;
   void send_DisplayHandler_OnFullscreenModeChange(const int32_t bid, const bool fullscreen);
   bool DisplayHandler_OnTooltip(const int32_t bid, const std::string& text) override;
@@ -7279,6 +7333,7 @@ class ClientHandlersProcessor : public ::apache::thrift::TDispatchProcessor {
   void process_LoadHandler_OnLoadError(int32_t seqid, ::apache::thrift::protocol::TProtocol* iprot, ::apache::thrift::protocol::TProtocol* oprot, void* callContext);
   void process_DisplayHandler_OnAddressChange(int32_t seqid, ::apache::thrift::protocol::TProtocol* iprot, ::apache::thrift::protocol::TProtocol* oprot, void* callContext);
   void process_DisplayHandler_OnTitleChange(int32_t seqid, ::apache::thrift::protocol::TProtocol* iprot, ::apache::thrift::protocol::TProtocol* oprot, void* callContext);
+  void process_DisplayHandler_OnFaviconURLChange(int32_t seqid, ::apache::thrift::protocol::TProtocol* iprot, ::apache::thrift::protocol::TProtocol* oprot, void* callContext);
   void process_DisplayHandler_OnFullscreenModeChange(int32_t seqid, ::apache::thrift::protocol::TProtocol* iprot, ::apache::thrift::protocol::TProtocol* oprot, void* callContext);
   void process_DisplayHandler_OnTooltip(int32_t seqid, ::apache::thrift::protocol::TProtocol* iprot, ::apache::thrift::protocol::TProtocol* oprot, void* callContext);
   void process_DisplayHandler_OnStatusMessage(int32_t seqid, ::apache::thrift::protocol::TProtocol* iprot, ::apache::thrift::protocol::TProtocol* oprot, void* callContext);
@@ -7363,6 +7418,7 @@ class ClientHandlersProcessor : public ::apache::thrift::TDispatchProcessor {
     processMap_["LoadHandler_OnLoadError"] = &ClientHandlersProcessor::process_LoadHandler_OnLoadError;
     processMap_["DisplayHandler_OnAddressChange"] = &ClientHandlersProcessor::process_DisplayHandler_OnAddressChange;
     processMap_["DisplayHandler_OnTitleChange"] = &ClientHandlersProcessor::process_DisplayHandler_OnTitleChange;
+    processMap_["DisplayHandler_OnFaviconURLChange"] = &ClientHandlersProcessor::process_DisplayHandler_OnFaviconURLChange;
     processMap_["DisplayHandler_OnFullscreenModeChange"] = &ClientHandlersProcessor::process_DisplayHandler_OnFullscreenModeChange;
     processMap_["DisplayHandler_OnTooltip"] = &ClientHandlersProcessor::process_DisplayHandler_OnTooltip;
     processMap_["DisplayHandler_OnStatusMessage"] = &ClientHandlersProcessor::process_DisplayHandler_OnStatusMessage;
@@ -7650,6 +7706,15 @@ class ClientHandlersMultiface : virtual public ClientHandlersIf {
       ifaces_[i]->DisplayHandler_OnTitleChange(bid, title);
     }
     ifaces_[i]->DisplayHandler_OnTitleChange(bid, title);
+  }
+
+  void DisplayHandler_OnFaviconURLChange(const int32_t bid, const std::vector<std::string> & icon_urls) override {
+    size_t sz = ifaces_.size();
+    size_t i = 0;
+    for (; i < (sz - 1); ++i) {
+      ifaces_[i]->DisplayHandler_OnFaviconURLChange(bid, icon_urls);
+    }
+    ifaces_[i]->DisplayHandler_OnFaviconURLChange(bid, icon_urls);
   }
 
   void DisplayHandler_OnFullscreenModeChange(const int32_t bid, const bool fullscreen) override {
@@ -8280,6 +8345,8 @@ class ClientHandlersConcurrentClient : virtual public ClientHandlersIf {
   void recv_DisplayHandler_OnAddressChange(const int32_t seqid);
   void DisplayHandler_OnTitleChange(const int32_t bid, const std::string& title) override;
   void send_DisplayHandler_OnTitleChange(const int32_t bid, const std::string& title);
+  void DisplayHandler_OnFaviconURLChange(const int32_t bid, const std::vector<std::string> & icon_urls) override;
+  void send_DisplayHandler_OnFaviconURLChange(const int32_t bid, const std::vector<std::string> & icon_urls);
   void DisplayHandler_OnFullscreenModeChange(const int32_t bid, const bool fullscreen) override;
   void send_DisplayHandler_OnFullscreenModeChange(const int32_t bid, const bool fullscreen);
   bool DisplayHandler_OnTooltip(const int32_t bid, const std::string& text) override;

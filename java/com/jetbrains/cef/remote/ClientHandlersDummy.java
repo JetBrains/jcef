@@ -121,6 +121,11 @@ public class ClientHandlersDummy implements ClientHandlers.Iface{
     }
 
     @Override
+    public void DisplayHandler_OnFaviconURLChange(int bid, List<String> icon_urls) throws TException {
+
+    }
+
+    @Override
     public void DisplayHandler_OnFullscreenModeChange(int bid, boolean fullscreen) throws TException {
 
     }

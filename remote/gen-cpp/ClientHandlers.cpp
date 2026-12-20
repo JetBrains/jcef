@@ -3429,6 +3429,132 @@ uint32_t ClientHandlers_DisplayHandler_OnTitleChange_pargs::write(::apache::thri
 }
 
 
+ClientHandlers_DisplayHandler_OnFaviconURLChange_args::~ClientHandlers_DisplayHandler_OnFaviconURLChange_args() noexcept {
+}
+
+ClientHandlers_DisplayHandler_OnFaviconURLChange_args::ClientHandlers_DisplayHandler_OnFaviconURLChange_args() noexcept
+   : bid(0) {
+}
+
+uint32_t ClientHandlers_DisplayHandler_OnFaviconURLChange_args::read(::apache::thrift::protocol::TProtocol* iprot) {
+
+  ::apache::thrift::protocol::TInputRecursionTracker tracker(*iprot);
+  uint32_t xfer = 0;
+  std::string fname;
+  ::apache::thrift::protocol::TType ftype;
+  int16_t fid;
+
+  xfer += iprot->readStructBegin(fname);
+
+  using ::apache::thrift::protocol::TProtocolException;
+
+
+  while (true)
+  {
+    xfer += iprot->readFieldBegin(fname, ftype, fid);
+    if (ftype == ::apache::thrift::protocol::T_STOP) {
+      break;
+    }
+    switch (fid)
+    {
+      case 1:
+        if (ftype == ::apache::thrift::protocol::T_I32) {
+          xfer += iprot->readI32(this->bid);
+          this->__isset.bid = true;
+        } else {
+          xfer += iprot->skip(ftype);
+        }
+        break;
+      case 2:
+        if (ftype == ::apache::thrift::protocol::T_LIST) {
+          {
+            this->icon_urls.clear();
+            uint32_t _size26;
+            ::apache::thrift::protocol::TType _etype29;
+            xfer += iprot->readListBegin(_etype29, _size26);
+            this->icon_urls.resize(_size26);
+            uint32_t _i30;
+            for (_i30 = 0; _i30 < _size26; ++_i30)
+            {
+              xfer += iprot->readString(this->icon_urls[_i30]);
+            }
+            xfer += iprot->readListEnd();
+          }
+          this->__isset.icon_urls = true;
+        } else {
+          xfer += iprot->skip(ftype);
+        }
+        break;
+      default:
+        xfer += iprot->skip(ftype);
+        break;
+    }
+    xfer += iprot->readFieldEnd();
+  }
+
+  xfer += iprot->readStructEnd();
+
+  return xfer;
+}
+
+uint32_t ClientHandlers_DisplayHandler_OnFaviconURLChange_args::write(::apache::thrift::protocol::TProtocol* oprot) const {
+  uint32_t xfer = 0;
+  ::apache::thrift::protocol::TOutputRecursionTracker tracker(*oprot);
+  xfer += oprot->writeStructBegin("ClientHandlers_DisplayHandler_OnFaviconURLChange_args");
+
+  xfer += oprot->writeFieldBegin("bid", ::apache::thrift::protocol::T_I32, 1);
+  xfer += oprot->writeI32(this->bid);
+  xfer += oprot->writeFieldEnd();
+
+  xfer += oprot->writeFieldBegin("icon_urls", ::apache::thrift::protocol::T_LIST, 2);
+  {
+    xfer += oprot->writeListBegin(::apache::thrift::protocol::T_STRING, static_cast<uint32_t>(this->icon_urls.size()));
+    std::vector<std::string> ::const_iterator _iter31;
+    for (_iter31 = this->icon_urls.begin(); _iter31 != this->icon_urls.end(); ++_iter31)
+    {
+      xfer += oprot->writeString((*_iter31));
+    }
+    xfer += oprot->writeListEnd();
+  }
+  xfer += oprot->writeFieldEnd();
+
+  xfer += oprot->writeFieldStop();
+  xfer += oprot->writeStructEnd();
+  return xfer;
+}
+
+
+ClientHandlers_DisplayHandler_OnFaviconURLChange_pargs::~ClientHandlers_DisplayHandler_OnFaviconURLChange_pargs() noexcept {
+}
+
+
+uint32_t ClientHandlers_DisplayHandler_OnFaviconURLChange_pargs::write(::apache::thrift::protocol::TProtocol* oprot) const {
+  uint32_t xfer = 0;
+  ::apache::thrift::protocol::TOutputRecursionTracker tracker(*oprot);
+  xfer += oprot->writeStructBegin("ClientHandlers_DisplayHandler_OnFaviconURLChange_pargs");
+
+  xfer += oprot->writeFieldBegin("bid", ::apache::thrift::protocol::T_I32, 1);
+  xfer += oprot->writeI32((*(this->bid)));
+  xfer += oprot->writeFieldEnd();
+
+  xfer += oprot->writeFieldBegin("icon_urls", ::apache::thrift::protocol::T_LIST, 2);
+  {
+    xfer += oprot->writeListBegin(::apache::thrift::protocol::T_STRING, static_cast<uint32_t>((*(this->icon_urls)).size()));
+    std::vector<std::string> ::const_iterator _iter32;
+    for (_iter32 = (*(this->icon_urls)).begin(); _iter32 != (*(this->icon_urls)).end(); ++_iter32)
+    {
+      xfer += oprot->writeString((*_iter32));
+    }
+    xfer += oprot->writeListEnd();
+  }
+  xfer += oprot->writeFieldEnd();
+
+  xfer += oprot->writeFieldStop();
+  xfer += oprot->writeStructEnd();
+  return xfer;
+}
+
+
 ClientHandlers_DisplayHandler_OnFullscreenModeChange_args::~ClientHandlers_DisplayHandler_OnFullscreenModeChange_args() noexcept {
 }
 
@@ -7068,14 +7194,14 @@ uint32_t ClientHandlers_CookieAccessFilter_CanSendCookie_args::read(::apache::th
         if (ftype == ::apache::thrift::protocol::T_LIST) {
           {
             this->cookie.clear();
-            uint32_t _size26;
-            ::apache::thrift::protocol::TType _etype29;
-            xfer += iprot->readListBegin(_etype29, _size26);
-            this->cookie.resize(_size26);
-            uint32_t _i30;
-            for (_i30 = 0; _i30 < _size26; ++_i30)
+            uint32_t _size33;
+            ::apache::thrift::protocol::TType _etype36;
+            xfer += iprot->readListBegin(_etype36, _size33);
+            this->cookie.resize(_size33);
+            uint32_t _i37;
+            for (_i37 = 0; _i37 < _size33; ++_i37)
             {
-              xfer += iprot->readString(this->cookie[_i30]);
+              xfer += iprot->readString(this->cookie[_i37]);
             }
             xfer += iprot->readListEnd();
           }
@@ -7120,10 +7246,10 @@ uint32_t ClientHandlers_CookieAccessFilter_CanSendCookie_args::write(::apache::t
   xfer += oprot->writeFieldBegin("cookie", ::apache::thrift::protocol::T_LIST, 5);
   {
     xfer += oprot->writeListBegin(::apache::thrift::protocol::T_STRING, static_cast<uint32_t>(this->cookie.size()));
-    std::vector<std::string> ::const_iterator _iter31;
-    for (_iter31 = this->cookie.begin(); _iter31 != this->cookie.end(); ++_iter31)
+    std::vector<std::string> ::const_iterator _iter38;
+    for (_iter38 = this->cookie.begin(); _iter38 != this->cookie.end(); ++_iter38)
     {
-      xfer += oprot->writeString((*_iter31));
+      xfer += oprot->writeString((*_iter38));
     }
     xfer += oprot->writeListEnd();
   }
@@ -7163,10 +7289,10 @@ uint32_t ClientHandlers_CookieAccessFilter_CanSendCookie_pargs::write(::apache::
   xfer += oprot->writeFieldBegin("cookie", ::apache::thrift::protocol::T_LIST, 5);
   {
     xfer += oprot->writeListBegin(::apache::thrift::protocol::T_STRING, static_cast<uint32_t>((*(this->cookie)).size()));
-    std::vector<std::string> ::const_iterator _iter32;
-    for (_iter32 = (*(this->cookie)).begin(); _iter32 != (*(this->cookie)).end(); ++_iter32)
+    std::vector<std::string> ::const_iterator _iter39;
+    for (_iter39 = (*(this->cookie)).begin(); _iter39 != (*(this->cookie)).end(); ++_iter39)
     {
-      xfer += oprot->writeString((*_iter32));
+      xfer += oprot->writeString((*_iter39));
     }
     xfer += oprot->writeListEnd();
   }
@@ -7362,14 +7488,14 @@ uint32_t ClientHandlers_CookieAccessFilter_CanSaveCookie_args::read(::apache::th
         if (ftype == ::apache::thrift::protocol::T_LIST) {
           {
             this->cookie.clear();
-            uint32_t _size33;
-            ::apache::thrift::protocol::TType _etype36;
-            xfer += iprot->readListBegin(_etype36, _size33);
-            this->cookie.resize(_size33);
-            uint32_t _i37;
-            for (_i37 = 0; _i37 < _size33; ++_i37)
+            uint32_t _size40;
+            ::apache::thrift::protocol::TType _etype43;
+            xfer += iprot->readListBegin(_etype43, _size40);
+            this->cookie.resize(_size40);
+            uint32_t _i44;
+            for (_i44 = 0; _i44 < _size40; ++_i44)
             {
-              xfer += iprot->readString(this->cookie[_i37]);
+              xfer += iprot->readString(this->cookie[_i44]);
             }
             xfer += iprot->readListEnd();
           }
@@ -7418,10 +7544,10 @@ uint32_t ClientHandlers_CookieAccessFilter_CanSaveCookie_args::write(::apache::t
   xfer += oprot->writeFieldBegin("cookie", ::apache::thrift::protocol::T_LIST, 6);
   {
     xfer += oprot->writeListBegin(::apache::thrift::protocol::T_STRING, static_cast<uint32_t>(this->cookie.size()));
-    std::vector<std::string> ::const_iterator _iter38;
-    for (_iter38 = this->cookie.begin(); _iter38 != this->cookie.end(); ++_iter38)
+    std::vector<std::string> ::const_iterator _iter45;
+    for (_iter45 = this->cookie.begin(); _iter45 != this->cookie.end(); ++_iter45)
     {
-      xfer += oprot->writeString((*_iter38));
+      xfer += oprot->writeString((*_iter45));
     }
     xfer += oprot->writeListEnd();
   }
@@ -7465,10 +7591,10 @@ uint32_t ClientHandlers_CookieAccessFilter_CanSaveCookie_pargs::write(::apache::
   xfer += oprot->writeFieldBegin("cookie", ::apache::thrift::protocol::T_LIST, 6);
   {
     xfer += oprot->writeListBegin(::apache::thrift::protocol::T_STRING, static_cast<uint32_t>((*(this->cookie)).size()));
-    std::vector<std::string> ::const_iterator _iter39;
-    for (_iter39 = (*(this->cookie)).begin(); _iter39 != (*(this->cookie)).end(); ++_iter39)
+    std::vector<std::string> ::const_iterator _iter46;
+    for (_iter46 = (*(this->cookie)).begin(); _iter46 != (*(this->cookie)).end(); ++_iter46)
     {
-      xfer += oprot->writeString((*_iter39));
+      xfer += oprot->writeString((*_iter46));
     }
     xfer += oprot->writeListEnd();
   }
@@ -10083,14 +10209,14 @@ uint32_t ClientHandlers_ContextMenuHandler_OnBeforeContextMenu_args::read(::apac
         if (ftype == ::apache::thrift::protocol::T_LIST) {
           {
             this->menu_model.clear();
-            uint32_t _size40;
-            ::apache::thrift::protocol::TType _etype43;
-            xfer += iprot->readListBegin(_etype43, _size40);
-            this->menu_model.resize(_size40);
-            uint32_t _i44;
-            for (_i44 = 0; _i44 < _size40; ++_i44)
+            uint32_t _size47;
+            ::apache::thrift::protocol::TType _etype50;
+            xfer += iprot->readListBegin(_etype50, _size47);
+            this->menu_model.resize(_size47);
+            uint32_t _i51;
+            for (_i51 = 0; _i51 < _size47; ++_i51)
             {
-              xfer += this->menu_model[_i44].read(iprot);
+              xfer += this->menu_model[_i51].read(iprot);
             }
             xfer += iprot->readListEnd();
           }
@@ -10131,10 +10257,10 @@ uint32_t ClientHandlers_ContextMenuHandler_OnBeforeContextMenu_args::write(::apa
   xfer += oprot->writeFieldBegin("menu_model", ::apache::thrift::protocol::T_LIST, 4);
   {
     xfer += oprot->writeListBegin(::apache::thrift::protocol::T_STRUCT, static_cast<uint32_t>(this->menu_model.size()));
-    std::vector<MenuItem> ::const_iterator _iter45;
-    for (_iter45 = this->menu_model.begin(); _iter45 != this->menu_model.end(); ++_iter45)
+    std::vector<MenuItem> ::const_iterator _iter52;
+    for (_iter52 = this->menu_model.begin(); _iter52 != this->menu_model.end(); ++_iter52)
     {
-      xfer += (*_iter45).write(oprot);
+      xfer += (*_iter52).write(oprot);
     }
     xfer += oprot->writeListEnd();
   }
@@ -10170,10 +10296,10 @@ uint32_t ClientHandlers_ContextMenuHandler_OnBeforeContextMenu_pargs::write(::ap
   xfer += oprot->writeFieldBegin("menu_model", ::apache::thrift::protocol::T_LIST, 4);
   {
     xfer += oprot->writeListBegin(::apache::thrift::protocol::T_STRUCT, static_cast<uint32_t>((*(this->menu_model)).size()));
-    std::vector<MenuItem> ::const_iterator _iter46;
-    for (_iter46 = (*(this->menu_model)).begin(); _iter46 != (*(this->menu_model)).end(); ++_iter46)
+    std::vector<MenuItem> ::const_iterator _iter53;
+    for (_iter53 = (*(this->menu_model)).begin(); _iter53 != (*(this->menu_model)).end(); ++_iter53)
     {
-      xfer += (*_iter46).write(oprot);
+      xfer += (*_iter53).write(oprot);
     }
     xfer += oprot->writeListEnd();
   }
@@ -10216,14 +10342,14 @@ uint32_t ClientHandlers_ContextMenuHandler_OnBeforeContextMenu_result::read(::ap
         if (ftype == ::apache::thrift::protocol::T_LIST) {
           {
             this->success.clear();
-            uint32_t _size47;
-            ::apache::thrift::protocol::TType _etype50;
-            xfer += iprot->readListBegin(_etype50, _size47);
-            this->success.resize(_size47);
-            uint32_t _i51;
-            for (_i51 = 0; _i51 < _size47; ++_i51)
+            uint32_t _size54;
+            ::apache::thrift::protocol::TType _etype57;
+            xfer += iprot->readListBegin(_etype57, _size54);
+            this->success.resize(_size54);
+            uint32_t _i58;
+            for (_i58 = 0; _i58 < _size54; ++_i58)
             {
-              xfer += this->success[_i51].read(iprot);
+              xfer += this->success[_i58].read(iprot);
             }
             xfer += iprot->readListEnd();
           }
@@ -10254,10 +10380,10 @@ uint32_t ClientHandlers_ContextMenuHandler_OnBeforeContextMenu_result::write(::a
     xfer += oprot->writeFieldBegin("success", ::apache::thrift::protocol::T_LIST, 0);
     {
       xfer += oprot->writeListBegin(::apache::thrift::protocol::T_STRUCT, static_cast<uint32_t>(this->success.size()));
-      std::vector<MenuItem> ::const_iterator _iter52;
-      for (_iter52 = this->success.begin(); _iter52 != this->success.end(); ++_iter52)
+      std::vector<MenuItem> ::const_iterator _iter59;
+      for (_iter59 = this->success.begin(); _iter59 != this->success.end(); ++_iter59)
       {
-        xfer += (*_iter52).write(oprot);
+        xfer += (*_iter59).write(oprot);
       }
       xfer += oprot->writeListEnd();
     }
@@ -10298,14 +10424,14 @@ uint32_t ClientHandlers_ContextMenuHandler_OnBeforeContextMenu_presult::read(::a
         if (ftype == ::apache::thrift::protocol::T_LIST) {
           {
             (*(this->success)).clear();
-            uint32_t _size53;
-            ::apache::thrift::protocol::TType _etype56;
-            xfer += iprot->readListBegin(_etype56, _size53);
-            (*(this->success)).resize(_size53);
-            uint32_t _i57;
-            for (_i57 = 0; _i57 < _size53; ++_i57)
+            uint32_t _size60;
+            ::apache::thrift::protocol::TType _etype63;
+            xfer += iprot->readListBegin(_etype63, _size60);
+            (*(this->success)).resize(_size60);
+            uint32_t _i64;
+            for (_i64 = 0; _i64 < _size60; ++_i64)
             {
-              xfer += (*(this->success))[_i57].read(iprot);
+              xfer += (*(this->success))[_i64].read(iprot);
             }
             xfer += iprot->readListEnd();
           }
@@ -10383,14 +10509,14 @@ uint32_t ClientHandlers_ContextMenuHandler_RunContextMenu_args::read(::apache::t
         if (ftype == ::apache::thrift::protocol::T_LIST) {
           {
             this->model.clear();
-            uint32_t _size58;
-            ::apache::thrift::protocol::TType _etype61;
-            xfer += iprot->readListBegin(_etype61, _size58);
-            this->model.resize(_size58);
-            uint32_t _i62;
-            for (_i62 = 0; _i62 < _size58; ++_i62)
+            uint32_t _size65;
+            ::apache::thrift::protocol::TType _etype68;
+            xfer += iprot->readListBegin(_etype68, _size65);
+            this->model.resize(_size65);
+            uint32_t _i69;
+            for (_i69 = 0; _i69 < _size65; ++_i69)
             {
-              xfer += this->model[_i62].read(iprot);
+              xfer += this->model[_i69].read(iprot);
             }
             xfer += iprot->readListEnd();
           }
@@ -10439,10 +10565,10 @@ uint32_t ClientHandlers_ContextMenuHandler_RunContextMenu_args::write(::apache::
   xfer += oprot->writeFieldBegin("model", ::apache::thrift::protocol::T_LIST, 4);
   {
     xfer += oprot->writeListBegin(::apache::thrift::protocol::T_STRUCT, static_cast<uint32_t>(this->model.size()));
-    std::vector<MenuItem> ::const_iterator _iter63;
-    for (_iter63 = this->model.begin(); _iter63 != this->model.end(); ++_iter63)
+    std::vector<MenuItem> ::const_iterator _iter70;
+    for (_iter70 = this->model.begin(); _iter70 != this->model.end(); ++_iter70)
     {
-      xfer += (*_iter63).write(oprot);
+      xfer += (*_iter70).write(oprot);
     }
     xfer += oprot->writeListEnd();
   }
@@ -10482,10 +10608,10 @@ uint32_t ClientHandlers_ContextMenuHandler_RunContextMenu_pargs::write(::apache:
   xfer += oprot->writeFieldBegin("model", ::apache::thrift::protocol::T_LIST, 4);
   {
     xfer += oprot->writeListBegin(::apache::thrift::protocol::T_STRUCT, static_cast<uint32_t>((*(this->model)).size()));
-    std::vector<MenuItem> ::const_iterator _iter64;
-    for (_iter64 = (*(this->model)).begin(); _iter64 != (*(this->model)).end(); ++_iter64)
+    std::vector<MenuItem> ::const_iterator _iter71;
+    for (_iter71 = (*(this->model)).begin(); _iter71 != (*(this->model)).end(); ++_iter71)
     {
-      xfer += (*_iter64).write(oprot);
+      xfer += (*_iter71).write(oprot);
     }
     xfer += oprot->writeListEnd();
   }
@@ -13810,14 +13936,14 @@ uint32_t ClientHandlers_RunFileDialogCallback_OnFileDialogDismissed_args::read(:
         if (ftype == ::apache::thrift::protocol::T_LIST) {
           {
             this->filePaths.clear();
-            uint32_t _size65;
-            ::apache::thrift::protocol::TType _etype68;
-            xfer += iprot->readListBegin(_etype68, _size65);
-            this->filePaths.resize(_size65);
-            uint32_t _i69;
-            for (_i69 = 0; _i69 < _size65; ++_i69)
+            uint32_t _size72;
+            ::apache::thrift::protocol::TType _etype75;
+            xfer += iprot->readListBegin(_etype75, _size72);
+            this->filePaths.resize(_size72);
+            uint32_t _i76;
+            for (_i76 = 0; _i76 < _size72; ++_i76)
             {
-              xfer += iprot->readString(this->filePaths[_i69]);
+              xfer += iprot->readString(this->filePaths[_i76]);
             }
             xfer += iprot->readListEnd();
           }
@@ -13850,10 +13976,10 @@ uint32_t ClientHandlers_RunFileDialogCallback_OnFileDialogDismissed_args::write(
   xfer += oprot->writeFieldBegin("filePaths", ::apache::thrift::protocol::T_LIST, 2);
   {
     xfer += oprot->writeListBegin(::apache::thrift::protocol::T_STRING, static_cast<uint32_t>(this->filePaths.size()));
-    std::vector<std::string> ::const_iterator _iter70;
-    for (_iter70 = this->filePaths.begin(); _iter70 != this->filePaths.end(); ++_iter70)
+    std::vector<std::string> ::const_iterator _iter77;
+    for (_iter77 = this->filePaths.begin(); _iter77 != this->filePaths.end(); ++_iter77)
     {
-      xfer += oprot->writeString((*_iter70));
+      xfer += oprot->writeString((*_iter77));
     }
     xfer += oprot->writeListEnd();
   }
@@ -13881,10 +14007,10 @@ uint32_t ClientHandlers_RunFileDialogCallback_OnFileDialogDismissed_pargs::write
   xfer += oprot->writeFieldBegin("filePaths", ::apache::thrift::protocol::T_LIST, 2);
   {
     xfer += oprot->writeListBegin(::apache::thrift::protocol::T_STRING, static_cast<uint32_t>((*(this->filePaths)).size()));
-    std::vector<std::string> ::const_iterator _iter71;
-    for (_iter71 = (*(this->filePaths)).begin(); _iter71 != (*(this->filePaths)).end(); ++_iter71)
+    std::vector<std::string> ::const_iterator _iter78;
+    for (_iter78 = (*(this->filePaths)).begin(); _iter78 != (*(this->filePaths)).end(); ++_iter78)
     {
-      xfer += oprot->writeString((*_iter71));
+      xfer += oprot->writeString((*_iter78));
     }
     xfer += oprot->writeListEnd();
   }
@@ -13963,14 +14089,14 @@ uint32_t ClientHandlers_DialogHandler_OnFileDialog_args::read(::apache::thrift::
         if (ftype == ::apache::thrift::protocol::T_LIST) {
           {
             this->acceptFilters.clear();
-            uint32_t _size72;
-            ::apache::thrift::protocol::TType _etype75;
-            xfer += iprot->readListBegin(_etype75, _size72);
-            this->acceptFilters.resize(_size72);
-            uint32_t _i76;
-            for (_i76 = 0; _i76 < _size72; ++_i76)
+            uint32_t _size79;
+            ::apache::thrift::protocol::TType _etype82;
+            xfer += iprot->readListBegin(_etype82, _size79);
+            this->acceptFilters.resize(_size79);
+            uint32_t _i83;
+            for (_i83 = 0; _i83 < _size79; ++_i83)
             {
-              xfer += iprot->readString(this->acceptFilters[_i76]);
+              xfer += iprot->readString(this->acceptFilters[_i83]);
             }
             xfer += iprot->readListEnd();
           }
@@ -13983,14 +14109,14 @@ uint32_t ClientHandlers_DialogHandler_OnFileDialog_args::read(::apache::thrift::
         if (ftype == ::apache::thrift::protocol::T_LIST) {
           {
             this->acceptExtensions.clear();
-            uint32_t _size77;
-            ::apache::thrift::protocol::TType _etype80;
-            xfer += iprot->readListBegin(_etype80, _size77);
-            this->acceptExtensions.resize(_size77);
-            uint32_t _i81;
-            for (_i81 = 0; _i81 < _size77; ++_i81)
+            uint32_t _size84;
+            ::apache::thrift::protocol::TType _etype87;
+            xfer += iprot->readListBegin(_etype87, _size84);
+            this->acceptExtensions.resize(_size84);
+            uint32_t _i88;
+            for (_i88 = 0; _i88 < _size84; ++_i88)
             {
-              xfer += iprot->readString(this->acceptExtensions[_i81]);
+              xfer += iprot->readString(this->acceptExtensions[_i88]);
             }
             xfer += iprot->readListEnd();
           }
@@ -14003,14 +14129,14 @@ uint32_t ClientHandlers_DialogHandler_OnFileDialog_args::read(::apache::thrift::
         if (ftype == ::apache::thrift::protocol::T_LIST) {
           {
             this->acceptDescriptions.clear();
-            uint32_t _size82;
-            ::apache::thrift::protocol::TType _etype85;
-            xfer += iprot->readListBegin(_etype85, _size82);
-            this->acceptDescriptions.resize(_size82);
-            uint32_t _i86;
-            for (_i86 = 0; _i86 < _size82; ++_i86)
+            uint32_t _size89;
+            ::apache::thrift::protocol::TType _etype92;
+            xfer += iprot->readListBegin(_etype92, _size89);
+            this->acceptDescriptions.resize(_size89);
+            uint32_t _i93;
+            for (_i93 = 0; _i93 < _size89; ++_i93)
             {
-              xfer += iprot->readString(this->acceptDescriptions[_i86]);
+              xfer += iprot->readString(this->acceptDescriptions[_i93]);
             }
             xfer += iprot->readListEnd();
           }
@@ -14063,10 +14189,10 @@ uint32_t ClientHandlers_DialogHandler_OnFileDialog_args::write(::apache::thrift:
   xfer += oprot->writeFieldBegin("acceptFilters", ::apache::thrift::protocol::T_LIST, 5);
   {
     xfer += oprot->writeListBegin(::apache::thrift::protocol::T_STRING, static_cast<uint32_t>(this->acceptFilters.size()));
-    std::vector<std::string> ::const_iterator _iter87;
-    for (_iter87 = this->acceptFilters.begin(); _iter87 != this->acceptFilters.end(); ++_iter87)
+    std::vector<std::string> ::const_iterator _iter94;
+    for (_iter94 = this->acceptFilters.begin(); _iter94 != this->acceptFilters.end(); ++_iter94)
     {
-      xfer += oprot->writeString((*_iter87));
+      xfer += oprot->writeString((*_iter94));
     }
     xfer += oprot->writeListEnd();
   }
@@ -14075,10 +14201,10 @@ uint32_t ClientHandlers_DialogHandler_OnFileDialog_args::write(::apache::thrift:
   xfer += oprot->writeFieldBegin("acceptExtensions", ::apache::thrift::protocol::T_LIST, 6);
   {
     xfer += oprot->writeListBegin(::apache::thrift::protocol::T_STRING, static_cast<uint32_t>(this->acceptExtensions.size()));
-    std::vector<std::string> ::const_iterator _iter88;
-    for (_iter88 = this->acceptExtensions.begin(); _iter88 != this->acceptExtensions.end(); ++_iter88)
+    std::vector<std::string> ::const_iterator _iter95;
+    for (_iter95 = this->acceptExtensions.begin(); _iter95 != this->acceptExtensions.end(); ++_iter95)
     {
-      xfer += oprot->writeString((*_iter88));
+      xfer += oprot->writeString((*_iter95));
     }
     xfer += oprot->writeListEnd();
   }
@@ -14087,10 +14213,10 @@ uint32_t ClientHandlers_DialogHandler_OnFileDialog_args::write(::apache::thrift:
   xfer += oprot->writeFieldBegin("acceptDescriptions", ::apache::thrift::protocol::T_LIST, 7);
   {
     xfer += oprot->writeListBegin(::apache::thrift::protocol::T_STRING, static_cast<uint32_t>(this->acceptDescriptions.size()));
-    std::vector<std::string> ::const_iterator _iter89;
-    for (_iter89 = this->acceptDescriptions.begin(); _iter89 != this->acceptDescriptions.end(); ++_iter89)
+    std::vector<std::string> ::const_iterator _iter96;
+    for (_iter96 = this->acceptDescriptions.begin(); _iter96 != this->acceptDescriptions.end(); ++_iter96)
     {
-      xfer += oprot->writeString((*_iter89));
+      xfer += oprot->writeString((*_iter96));
     }
     xfer += oprot->writeListEnd();
   }
@@ -14134,10 +14260,10 @@ uint32_t ClientHandlers_DialogHandler_OnFileDialog_pargs::write(::apache::thrift
   xfer += oprot->writeFieldBegin("acceptFilters", ::apache::thrift::protocol::T_LIST, 5);
   {
     xfer += oprot->writeListBegin(::apache::thrift::protocol::T_STRING, static_cast<uint32_t>((*(this->acceptFilters)).size()));
-    std::vector<std::string> ::const_iterator _iter90;
-    for (_iter90 = (*(this->acceptFilters)).begin(); _iter90 != (*(this->acceptFilters)).end(); ++_iter90)
+    std::vector<std::string> ::const_iterator _iter97;
+    for (_iter97 = (*(this->acceptFilters)).begin(); _iter97 != (*(this->acceptFilters)).end(); ++_iter97)
     {
-      xfer += oprot->writeString((*_iter90));
+      xfer += oprot->writeString((*_iter97));
     }
     xfer += oprot->writeListEnd();
   }
@@ -14146,10 +14272,10 @@ uint32_t ClientHandlers_DialogHandler_OnFileDialog_pargs::write(::apache::thrift
   xfer += oprot->writeFieldBegin("acceptExtensions", ::apache::thrift::protocol::T_LIST, 6);
   {
     xfer += oprot->writeListBegin(::apache::thrift::protocol::T_STRING, static_cast<uint32_t>((*(this->acceptExtensions)).size()));
-    std::vector<std::string> ::const_iterator _iter91;
-    for (_iter91 = (*(this->acceptExtensions)).begin(); _iter91 != (*(this->acceptExtensions)).end(); ++_iter91)
+    std::vector<std::string> ::const_iterator _iter98;
+    for (_iter98 = (*(this->acceptExtensions)).begin(); _iter98 != (*(this->acceptExtensions)).end(); ++_iter98)
     {
-      xfer += oprot->writeString((*_iter91));
+      xfer += oprot->writeString((*_iter98));
     }
     xfer += oprot->writeListEnd();
   }
@@ -14158,10 +14284,10 @@ uint32_t ClientHandlers_DialogHandler_OnFileDialog_pargs::write(::apache::thrift
   xfer += oprot->writeFieldBegin("acceptDescriptions", ::apache::thrift::protocol::T_LIST, 7);
   {
     xfer += oprot->writeListBegin(::apache::thrift::protocol::T_STRING, static_cast<uint32_t>((*(this->acceptDescriptions)).size()));
-    std::vector<std::string> ::const_iterator _iter92;
-    for (_iter92 = (*(this->acceptDescriptions)).begin(); _iter92 != (*(this->acceptDescriptions)).end(); ++_iter92)
+    std::vector<std::string> ::const_iterator _iter99;
+    for (_iter99 = (*(this->acceptDescriptions)).begin(); _iter99 != (*(this->acceptDescriptions)).end(); ++_iter99)
     {
-      xfer += oprot->writeString((*_iter92));
+      xfer += oprot->writeString((*_iter99));
     }
     xfer += oprot->writeListEnd();
   }
@@ -15817,6 +15943,26 @@ void ClientHandlersClient::send_DisplayHandler_OnTitleChange(const int32_t bid, 
   ClientHandlers_DisplayHandler_OnTitleChange_pargs args;
   args.bid = &bid;
   args.title = &title;
+  args.write(oprot_);
+
+  oprot_->writeMessageEnd();
+  oprot_->getTransport()->writeEnd();
+  oprot_->getTransport()->flush();
+}
+
+void ClientHandlersClient::DisplayHandler_OnFaviconURLChange(const int32_t bid, const std::vector<std::string> & icon_urls)
+{
+  send_DisplayHandler_OnFaviconURLChange(bid, icon_urls);
+}
+
+void ClientHandlersClient::send_DisplayHandler_OnFaviconURLChange(const int32_t bid, const std::vector<std::string> & icon_urls)
+{
+  int32_t cseqid = 0;
+  oprot_->writeMessageBegin("DisplayHandler_OnFaviconURLChange", ::apache::thrift::protocol::T_ONEWAY, cseqid);
+
+  ClientHandlers_DisplayHandler_OnFaviconURLChange_pargs args;
+  args.bid = &bid;
+  args.icon_urls = &icon_urls;
   args.write(oprot_);
 
   oprot_->writeMessageEnd();
@@ -19557,6 +19703,43 @@ void ClientHandlersProcessor::process_DisplayHandler_OnTitleChange(int32_t, ::ap
 
   if (this->eventHandler_.get() != nullptr) {
     this->eventHandler_->asyncComplete(ctx, "ClientHandlers.DisplayHandler_OnTitleChange");
+  }
+
+  return;
+}
+
+void ClientHandlersProcessor::process_DisplayHandler_OnFaviconURLChange(int32_t, ::apache::thrift::protocol::TProtocol* iprot, ::apache::thrift::protocol::TProtocol*, void* callContext)
+{
+  void* ctx = nullptr;
+  if (this->eventHandler_.get() != nullptr) {
+    ctx = this->eventHandler_->getContext("ClientHandlers.DisplayHandler_OnFaviconURLChange", callContext);
+  }
+  ::apache::thrift::TProcessorContextFreer freer(this->eventHandler_.get(), ctx, "ClientHandlers.DisplayHandler_OnFaviconURLChange");
+
+  if (this->eventHandler_.get() != nullptr) {
+    this->eventHandler_->preRead(ctx, "ClientHandlers.DisplayHandler_OnFaviconURLChange");
+  }
+
+  ClientHandlers_DisplayHandler_OnFaviconURLChange_args args;
+  args.read(iprot);
+  iprot->readMessageEnd();
+  uint32_t bytes = iprot->getTransport()->readEnd();
+
+  if (this->eventHandler_.get() != nullptr) {
+    this->eventHandler_->postRead(ctx, "ClientHandlers.DisplayHandler_OnFaviconURLChange", bytes);
+  }
+
+  try {
+    iface_->DisplayHandler_OnFaviconURLChange(args.bid, args.icon_urls);
+  } catch (const std::exception&) {
+    if (this->eventHandler_.get() != nullptr) {
+      this->eventHandler_->handlerError(ctx, "ClientHandlers.DisplayHandler_OnFaviconURLChange");
+    }
+    return;
+  }
+
+  if (this->eventHandler_.get() != nullptr) {
+    this->eventHandler_->asyncComplete(ctx, "ClientHandlers.DisplayHandler_OnFaviconURLChange");
   }
 
   return;
@@ -23552,6 +23735,29 @@ void ClientHandlersConcurrentClient::send_DisplayHandler_OnTitleChange(const int
   ClientHandlers_DisplayHandler_OnTitleChange_pargs args;
   args.bid = &bid;
   args.title = &title;
+  args.write(oprot_);
+
+  oprot_->writeMessageEnd();
+  oprot_->getTransport()->writeEnd();
+  oprot_->getTransport()->flush();
+
+  sentry.commit();
+}
+
+void ClientHandlersConcurrentClient::DisplayHandler_OnFaviconURLChange(const int32_t bid, const std::vector<std::string> & icon_urls)
+{
+  send_DisplayHandler_OnFaviconURLChange(bid, icon_urls);
+}
+
+void ClientHandlersConcurrentClient::send_DisplayHandler_OnFaviconURLChange(const int32_t bid, const std::vector<std::string> & icon_urls)
+{
+  int32_t cseqid = 0;
+  ::apache::thrift::async::TConcurrentSendSentry sentry(this->sync_.get());
+  oprot_->writeMessageBegin("DisplayHandler_OnFaviconURLChange", ::apache::thrift::protocol::T_ONEWAY, cseqid);
+
+  ClientHandlers_DisplayHandler_OnFaviconURLChange_pargs args;
+  args.bid = &bid;
+  args.icon_urls = &icon_urls;
   args.write(oprot_);
 
   oprot_->writeMessageEnd();

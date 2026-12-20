@@ -55,6 +55,8 @@ public class ClientHandlers {
 
     public void DisplayHandler_OnTitleChange(int bid, java.lang.String title) throws com.jetbrains.cef.remote.thrift.TException;
 
+    public void DisplayHandler_OnFaviconURLChange(int bid, java.util.List<java.lang.String> icon_urls) throws com.jetbrains.cef.remote.thrift.TException;
+
     public void DisplayHandler_OnFullscreenModeChange(int bid, boolean fullscreen) throws com.jetbrains.cef.remote.thrift.TException;
 
     public boolean DisplayHandler_OnTooltip(int bid, java.lang.String text) throws com.jetbrains.cef.remote.thrift.TException;
@@ -220,6 +222,8 @@ public class ClientHandlers {
     public void DisplayHandler_OnAddressChange(int bid, com.jetbrains.cef.remote.thrift_codegen.RObject frame, java.lang.String url, com.jetbrains.cef.remote.thrift.async.AsyncMethodCallback<Void> resultHandler) throws com.jetbrains.cef.remote.thrift.TException;
 
     public void DisplayHandler_OnTitleChange(int bid, java.lang.String title, com.jetbrains.cef.remote.thrift.async.AsyncMethodCallback<Void> resultHandler) throws com.jetbrains.cef.remote.thrift.TException;
+
+    public void DisplayHandler_OnFaviconURLChange(int bid, java.util.List<java.lang.String> icon_urls, com.jetbrains.cef.remote.thrift.async.AsyncMethodCallback<Void> resultHandler) throws com.jetbrains.cef.remote.thrift.TException;
 
     public void DisplayHandler_OnFullscreenModeChange(int bid, boolean fullscreen, com.jetbrains.cef.remote.thrift.async.AsyncMethodCallback<Void> resultHandler) throws com.jetbrains.cef.remote.thrift.TException;
 
@@ -785,6 +789,20 @@ public class ClientHandlers {
       args.setBid(bid);
       args.setTitle(title);
       sendBaseOneway("DisplayHandler_OnTitleChange", args);
+    }
+
+    @Override
+    public void DisplayHandler_OnFaviconURLChange(int bid, java.util.List<java.lang.String> icon_urls) throws com.jetbrains.cef.remote.thrift.TException
+    {
+      send_DisplayHandler_OnFaviconURLChange(bid, icon_urls);
+    }
+
+    public void send_DisplayHandler_OnFaviconURLChange(int bid, java.util.List<java.lang.String> icon_urls) throws com.jetbrains.cef.remote.thrift.TException
+    {
+      DisplayHandler_OnFaviconURLChange_args args = new DisplayHandler_OnFaviconURLChange_args();
+      args.setBid(bid);
+      args.setIcon_urls(icon_urls);
+      sendBaseOneway("DisplayHandler_OnFaviconURLChange", args);
     }
 
     @Override
@@ -2977,6 +2995,44 @@ public class ClientHandlers {
         DisplayHandler_OnTitleChange_args args = new DisplayHandler_OnTitleChange_args();
         args.setBid(bid);
         args.setTitle(title);
+        args.write(prot);
+        prot.writeMessageEnd();
+      }
+
+      @Override
+      public Void getResult() throws com.jetbrains.cef.remote.thrift.TException {
+        if (getState() != com.jetbrains.cef.remote.thrift.async.TAsyncMethodCall.State.RESPONSE_READ) {
+          throw new java.lang.IllegalStateException("Method call not finished!");
+        }
+        com.jetbrains.cef.remote.thrift.transport.TMemoryInputTransport memoryTransport = new com.jetbrains.cef.remote.thrift.transport.TMemoryInputTransport(getFrameBuffer().array());
+        com.jetbrains.cef.remote.thrift.protocol.TProtocol prot = client.getProtocolFactory().getProtocol(memoryTransport);
+        return null;
+      }
+    }
+
+    @Override
+    public void DisplayHandler_OnFaviconURLChange(int bid, java.util.List<java.lang.String> icon_urls, com.jetbrains.cef.remote.thrift.async.AsyncMethodCallback<Void> resultHandler) throws com.jetbrains.cef.remote.thrift.TException {
+      checkReady();
+      DisplayHandler_OnFaviconURLChange_call method_call = new DisplayHandler_OnFaviconURLChange_call(bid, icon_urls, resultHandler, this, ___protocolFactory, ___transport);
+      this.___currentMethod = method_call;
+      ___manager.call(method_call);
+    }
+
+    public static class DisplayHandler_OnFaviconURLChange_call extends com.jetbrains.cef.remote.thrift.async.TAsyncMethodCall<Void> {
+      private int bid;
+      private java.util.List<java.lang.String> icon_urls;
+      public DisplayHandler_OnFaviconURLChange_call(int bid, java.util.List<java.lang.String> icon_urls, com.jetbrains.cef.remote.thrift.async.AsyncMethodCallback<Void> resultHandler, com.jetbrains.cef.remote.thrift.async.TAsyncClient client, com.jetbrains.cef.remote.thrift.protocol.TProtocolFactory protocolFactory, com.jetbrains.cef.remote.thrift.transport.TNonblockingTransport transport) throws com.jetbrains.cef.remote.thrift.TException {
+        super(client, protocolFactory, transport, resultHandler, true);
+        this.bid = bid;
+        this.icon_urls = icon_urls;
+      }
+
+      @Override
+      public void write_args(com.jetbrains.cef.remote.thrift.protocol.TProtocol prot) throws com.jetbrains.cef.remote.thrift.TException {
+        prot.writeMessageBegin(new com.jetbrains.cef.remote.thrift.protocol.TMessage("DisplayHandler_OnFaviconURLChange", com.jetbrains.cef.remote.thrift.protocol.TMessageType.ONEWAY, 0));
+        DisplayHandler_OnFaviconURLChange_args args = new DisplayHandler_OnFaviconURLChange_args();
+        args.setBid(bid);
+        args.setIcon_urls(icon_urls);
         args.write(prot);
         prot.writeMessageEnd();
       }
@@ -5532,6 +5588,7 @@ public class ClientHandlers {
       processMap.put("LoadHandler_OnLoadError", new LoadHandler_OnLoadError());
       processMap.put("DisplayHandler_OnAddressChange", new DisplayHandler_OnAddressChange());
       processMap.put("DisplayHandler_OnTitleChange", new DisplayHandler_OnTitleChange());
+      processMap.put("DisplayHandler_OnFaviconURLChange", new DisplayHandler_OnFaviconURLChange());
       processMap.put("DisplayHandler_OnFullscreenModeChange", new DisplayHandler_OnFullscreenModeChange());
       processMap.put("DisplayHandler_OnTooltip", new DisplayHandler_OnTooltip());
       processMap.put("DisplayHandler_OnStatusMessage", new DisplayHandler_OnStatusMessage());
@@ -6307,6 +6364,38 @@ public class ClientHandlers {
       @Override
       public com.jetbrains.cef.remote.thrift.TBase getResult(I iface, DisplayHandler_OnTitleChange_args args) throws com.jetbrains.cef.remote.thrift.TException {
         iface.DisplayHandler_OnTitleChange(args.bid, args.title);
+        return null;
+      }
+    }
+
+    public static class DisplayHandler_OnFaviconURLChange<I extends Iface> extends com.jetbrains.cef.remote.thrift.ProcessFunction<I, DisplayHandler_OnFaviconURLChange_args, com.jetbrains.cef.remote.thrift.TBase> {
+      public DisplayHandler_OnFaviconURLChange() {
+        super("DisplayHandler_OnFaviconURLChange");
+      }
+
+      @Override
+      public DisplayHandler_OnFaviconURLChange_args getEmptyArgsInstance() {
+        return new DisplayHandler_OnFaviconURLChange_args();
+      }
+
+      @Override
+      public boolean isOneway() {
+        return true;
+      }
+
+      @Override
+      protected boolean rethrowUnhandledExceptions() {
+        return false;
+      }
+
+      @Override
+      public com.jetbrains.cef.remote.thrift.TBase getEmptyResultInstance() {
+        return null;
+      }
+
+      @Override
+      public com.jetbrains.cef.remote.thrift.TBase getResult(I iface, DisplayHandler_OnFaviconURLChange_args args) throws com.jetbrains.cef.remote.thrift.TException {
+        iface.DisplayHandler_OnFaviconURLChange(args.bid, args.icon_urls);
         return null;
       }
     }
@@ -8295,6 +8384,7 @@ public class ClientHandlers {
       processMap.put("LoadHandler_OnLoadError", new LoadHandler_OnLoadError());
       processMap.put("DisplayHandler_OnAddressChange", new DisplayHandler_OnAddressChange());
       processMap.put("DisplayHandler_OnTitleChange", new DisplayHandler_OnTitleChange());
+      processMap.put("DisplayHandler_OnFaviconURLChange", new DisplayHandler_OnFaviconURLChange());
       processMap.put("DisplayHandler_OnFullscreenModeChange", new DisplayHandler_OnFullscreenModeChange());
       processMap.put("DisplayHandler_OnTooltip", new DisplayHandler_OnTooltip());
       processMap.put("DisplayHandler_OnStatusMessage", new DisplayHandler_OnStatusMessage());
@@ -9638,6 +9728,51 @@ public class ClientHandlers {
       @Override
       public void start(I iface, DisplayHandler_OnTitleChange_args args, com.jetbrains.cef.remote.thrift.async.AsyncMethodCallback<Void> resultHandler) throws com.jetbrains.cef.remote.thrift.TException {
         iface.DisplayHandler_OnTitleChange(args.bid, args.title,resultHandler);
+      }
+    }
+
+    public static class DisplayHandler_OnFaviconURLChange<I extends AsyncIface> extends com.jetbrains.cef.remote.thrift.AsyncProcessFunction<I, DisplayHandler_OnFaviconURLChange_args, Void, com.jetbrains.cef.remote.thrift.TBase> {
+      public DisplayHandler_OnFaviconURLChange() {
+        super("DisplayHandler_OnFaviconURLChange");
+      }
+
+      @Override
+      public com.jetbrains.cef.remote.thrift.TBase getEmptyResultInstance() {
+        return null;
+      }
+
+      @Override
+      public DisplayHandler_OnFaviconURLChange_args getEmptyArgsInstance() {
+        return new DisplayHandler_OnFaviconURLChange_args();
+      }
+
+      @Override
+      public com.jetbrains.cef.remote.thrift.async.AsyncMethodCallback<Void> getResultHandler(final com.jetbrains.cef.remote.thrift.server.AbstractNonblockingServer.AsyncFrameBuffer fb, final int seqid) {
+        final com.jetbrains.cef.remote.thrift.AsyncProcessFunction fcall = this;
+        return new com.jetbrains.cef.remote.thrift.async.AsyncMethodCallback<Void>() { 
+          @Override
+          public void onComplete(Void o) {
+          }
+          @Override
+          public void onError(java.lang.Exception e) {
+            if (e instanceof com.jetbrains.cef.remote.thrift.transport.TTransportException) {
+              _LOGGER.error("TTransportException inside handler", e);
+              fb.close();
+            } else {
+              _LOGGER.error("Exception inside oneway handler", e);
+            }
+          }
+        };
+      }
+
+      @Override
+      public boolean isOneway() {
+        return true;
+      }
+
+      @Override
+      public void start(I iface, DisplayHandler_OnFaviconURLChange_args args, com.jetbrains.cef.remote.thrift.async.AsyncMethodCallback<Void> resultHandler) throws com.jetbrains.cef.remote.thrift.TException {
+        iface.DisplayHandler_OnFaviconURLChange(args.bid, args.icon_urls,resultHandler);
       }
     }
 
@@ -28826,6 +28961,545 @@ public class ClientHandlers {
   }
 
   @SuppressWarnings({"cast", "rawtypes", "serial", "unchecked", "unused"})
+  public static class DisplayHandler_OnFaviconURLChange_args implements com.jetbrains.cef.remote.thrift.TBase<DisplayHandler_OnFaviconURLChange_args, DisplayHandler_OnFaviconURLChange_args._Fields>, java.io.Serializable, Cloneable, Comparable<DisplayHandler_OnFaviconURLChange_args>   {
+    private static final com.jetbrains.cef.remote.thrift.protocol.TStruct STRUCT_DESC = new com.jetbrains.cef.remote.thrift.protocol.TStruct("DisplayHandler_OnFaviconURLChange_args");
+
+    private static final com.jetbrains.cef.remote.thrift.protocol.TField BID_FIELD_DESC = new com.jetbrains.cef.remote.thrift.protocol.TField("bid", com.jetbrains.cef.remote.thrift.protocol.TType.I32, (short)1);
+    private static final com.jetbrains.cef.remote.thrift.protocol.TField ICON_URLS_FIELD_DESC = new com.jetbrains.cef.remote.thrift.protocol.TField("icon_urls", com.jetbrains.cef.remote.thrift.protocol.TType.LIST, (short)2);
+
+    private static final com.jetbrains.cef.remote.thrift.scheme.SchemeFactory STANDARD_SCHEME_FACTORY = new DisplayHandler_OnFaviconURLChange_argsStandardSchemeFactory();
+    private static final com.jetbrains.cef.remote.thrift.scheme.SchemeFactory TUPLE_SCHEME_FACTORY = new DisplayHandler_OnFaviconURLChange_argsTupleSchemeFactory();
+
+    public int bid; // required
+    public @com.jetbrains.cef.remote.thrift.annotation.Nullable java.util.List<java.lang.String> icon_urls; // required
+
+    /** The set of fields this struct contains, along with convenience methods for finding and manipulating them. */
+    public enum _Fields implements com.jetbrains.cef.remote.thrift.TFieldIdEnum {
+      BID((short)1, "bid"),
+      ICON_URLS((short)2, "icon_urls");
+
+      private static final java.util.Map<java.lang.String, _Fields> byName = new java.util.HashMap<java.lang.String, _Fields>();
+
+      static {
+        for (_Fields field : java.util.EnumSet.allOf(_Fields.class)) {
+          byName.put(field.getFieldName(), field);
+        }
+      }
+
+      /**
+       * Find the _Fields constant that matches fieldId, or null if its not found.
+       */
+      @com.jetbrains.cef.remote.thrift.annotation.Nullable
+      public static _Fields findByThriftId(int fieldId) {
+        switch(fieldId) {
+          case 1: // BID
+            return BID;
+          case 2: // ICON_URLS
+            return ICON_URLS;
+          default:
+            return null;
+        }
+      }
+
+      /**
+       * Find the _Fields constant that matches fieldId, throwing an exception
+       * if it is not found.
+       */
+      public static _Fields findByThriftIdOrThrow(int fieldId) {
+        _Fields fields = findByThriftId(fieldId);
+        if (fields == null) throw new java.lang.IllegalArgumentException("Field " + fieldId + " doesn't exist!");
+        return fields;
+      }
+
+      /**
+       * Find the _Fields constant that matches name, or null if its not found.
+       */
+      @com.jetbrains.cef.remote.thrift.annotation.Nullable
+      public static _Fields findByName(java.lang.String name) {
+        return byName.get(name);
+      }
+
+      private final short _thriftId;
+      private final java.lang.String _fieldName;
+
+      _Fields(short thriftId, java.lang.String fieldName) {
+        _thriftId = thriftId;
+        _fieldName = fieldName;
+      }
+
+      @Override
+      public short getThriftFieldId() {
+        return _thriftId;
+      }
+
+      @Override
+      public java.lang.String getFieldName() {
+        return _fieldName;
+      }
+    }
+
+    // isset id assignments
+    private static final int __BID_ISSET_ID = 0;
+    private byte __isset_bitfield = 0;
+    public static final java.util.Map<_Fields, com.jetbrains.cef.remote.thrift.meta_data.FieldMetaData> metaDataMap;
+    static {
+      java.util.Map<_Fields, com.jetbrains.cef.remote.thrift.meta_data.FieldMetaData> tmpMap = new java.util.EnumMap<_Fields, com.jetbrains.cef.remote.thrift.meta_data.FieldMetaData>(_Fields.class);
+      tmpMap.put(_Fields.BID, new com.jetbrains.cef.remote.thrift.meta_data.FieldMetaData("bid", com.jetbrains.cef.remote.thrift.TFieldRequirementType.DEFAULT, 
+          new com.jetbrains.cef.remote.thrift.meta_data.FieldValueMetaData(com.jetbrains.cef.remote.thrift.protocol.TType.I32)));
+      tmpMap.put(_Fields.ICON_URLS, new com.jetbrains.cef.remote.thrift.meta_data.FieldMetaData("icon_urls", com.jetbrains.cef.remote.thrift.TFieldRequirementType.DEFAULT, 
+          new com.jetbrains.cef.remote.thrift.meta_data.ListMetaData(com.jetbrains.cef.remote.thrift.protocol.TType.LIST, 
+              new com.jetbrains.cef.remote.thrift.meta_data.FieldValueMetaData(com.jetbrains.cef.remote.thrift.protocol.TType.STRING))));
+      metaDataMap = java.util.Collections.unmodifiableMap(tmpMap);
+      com.jetbrains.cef.remote.thrift.meta_data.FieldMetaData.addStructMetaDataMap(DisplayHandler_OnFaviconURLChange_args.class, metaDataMap);
+    }
+
+    public DisplayHandler_OnFaviconURLChange_args() {
+    }
+
+    public DisplayHandler_OnFaviconURLChange_args(
+      int bid,
+      java.util.List<java.lang.String> icon_urls)
+    {
+      this();
+      this.bid = bid;
+      setBidIsSet(true);
+      this.icon_urls = icon_urls;
+    }
+
+    /**
+     * Performs a deep copy on <i>other</i>.
+     */
+    public DisplayHandler_OnFaviconURLChange_args(DisplayHandler_OnFaviconURLChange_args other) {
+      __isset_bitfield = other.__isset_bitfield;
+      this.bid = other.bid;
+      if (other.isSetIcon_urls()) {
+        java.util.List<java.lang.String> __this__icon_urls = new java.util.ArrayList<java.lang.String>(other.icon_urls);
+        this.icon_urls = __this__icon_urls;
+      }
+    }
+
+    @Override
+    public DisplayHandler_OnFaviconURLChange_args deepCopy() {
+      return new DisplayHandler_OnFaviconURLChange_args(this);
+    }
+
+    @Override
+    public void clear() {
+      setBidIsSet(false);
+      this.bid = 0;
+      this.icon_urls = null;
+    }
+
+    public int getBid() {
+      return this.bid;
+    }
+
+    public DisplayHandler_OnFaviconURLChange_args setBid(int bid) {
+      this.bid = bid;
+      setBidIsSet(true);
+      return this;
+    }
+
+    public void unsetBid() {
+      __isset_bitfield = com.jetbrains.cef.remote.thrift.EncodingUtils.clearBit(__isset_bitfield, __BID_ISSET_ID);
+    }
+
+    /** Returns true if field bid is set (has been assigned a value) and false otherwise */
+    public boolean isSetBid() {
+      return com.jetbrains.cef.remote.thrift.EncodingUtils.testBit(__isset_bitfield, __BID_ISSET_ID);
+    }
+
+    public void setBidIsSet(boolean value) {
+      __isset_bitfield = com.jetbrains.cef.remote.thrift.EncodingUtils.setBit(__isset_bitfield, __BID_ISSET_ID, value);
+    }
+
+    public int getIcon_urlsSize() {
+      return (this.icon_urls == null) ? 0 : this.icon_urls.size();
+    }
+
+    @com.jetbrains.cef.remote.thrift.annotation.Nullable
+    public java.util.Iterator<java.lang.String> getIcon_urlsIterator() {
+      return (this.icon_urls == null) ? null : this.icon_urls.iterator();
+    }
+
+    public void addToIcon_urls(java.lang.String elem) {
+      if (this.icon_urls == null) {
+        this.icon_urls = new java.util.ArrayList<java.lang.String>();
+      }
+      this.icon_urls.add(elem);
+    }
+
+    @com.jetbrains.cef.remote.thrift.annotation.Nullable
+    public java.util.List<java.lang.String> getIcon_urls() {
+      return this.icon_urls;
+    }
+
+    public DisplayHandler_OnFaviconURLChange_args setIcon_urls(@com.jetbrains.cef.remote.thrift.annotation.Nullable java.util.List<java.lang.String> icon_urls) {
+      this.icon_urls = icon_urls;
+      return this;
+    }
+
+    public void unsetIcon_urls() {
+      this.icon_urls = null;
+    }
+
+    /** Returns true if field icon_urls is set (has been assigned a value) and false otherwise */
+    public boolean isSetIcon_urls() {
+      return this.icon_urls != null;
+    }
+
+    public void setIcon_urlsIsSet(boolean value) {
+      if (!value) {
+        this.icon_urls = null;
+      }
+    }
+
+    @Override
+    public void setFieldValue(_Fields field, @com.jetbrains.cef.remote.thrift.annotation.Nullable java.lang.Object value) {
+      switch (field) {
+      case BID:
+        if (value == null) {
+          unsetBid();
+        } else {
+          setBid((java.lang.Integer)value);
+        }
+        break;
+
+      case ICON_URLS:
+        if (value == null) {
+          unsetIcon_urls();
+        } else {
+          setIcon_urls((java.util.List<java.lang.String>)value);
+        }
+        break;
+
+      }
+    }
+
+    @com.jetbrains.cef.remote.thrift.annotation.Nullable
+    @Override
+    public java.lang.Object getFieldValue(_Fields field) {
+      switch (field) {
+      case BID:
+        return getBid();
+
+      case ICON_URLS:
+        return getIcon_urls();
+
+      }
+      throw new java.lang.IllegalStateException();
+    }
+
+    /** Returns true if field corresponding to fieldID is set (has been assigned a value) and false otherwise */
+    @Override
+    public boolean isSet(_Fields field) {
+      if (field == null) {
+        throw new java.lang.IllegalArgumentException();
+      }
+
+      switch (field) {
+      case BID:
+        return isSetBid();
+      case ICON_URLS:
+        return isSetIcon_urls();
+      }
+      throw new java.lang.IllegalStateException();
+    }
+
+    @Override
+    public boolean equals(java.lang.Object that) {
+      if (that instanceof DisplayHandler_OnFaviconURLChange_args)
+        return this.equals((DisplayHandler_OnFaviconURLChange_args)that);
+      return false;
+    }
+
+    public boolean equals(DisplayHandler_OnFaviconURLChange_args that) {
+      if (that == null)
+        return false;
+      if (this == that)
+        return true;
+
+      boolean this_present_bid = true;
+      boolean that_present_bid = true;
+      if (this_present_bid || that_present_bid) {
+        if (!(this_present_bid && that_present_bid))
+          return false;
+        if (this.bid != that.bid)
+          return false;
+      }
+
+      boolean this_present_icon_urls = true && this.isSetIcon_urls();
+      boolean that_present_icon_urls = true && that.isSetIcon_urls();
+      if (this_present_icon_urls || that_present_icon_urls) {
+        if (!(this_present_icon_urls && that_present_icon_urls))
+          return false;
+        if (!this.icon_urls.equals(that.icon_urls))
+          return false;
+      }
+
+      return true;
+    }
+
+    @Override
+    public int hashCode() {
+      int hashCode = 1;
+
+      hashCode = hashCode * 8191 + bid;
+
+      hashCode = hashCode * 8191 + ((isSetIcon_urls()) ? 131071 : 524287);
+      if (isSetIcon_urls())
+        hashCode = hashCode * 8191 + icon_urls.hashCode();
+
+      return hashCode;
+    }
+
+    @Override
+    public int compareTo(DisplayHandler_OnFaviconURLChange_args other) {
+      if (!getClass().equals(other.getClass())) {
+        return getClass().getName().compareTo(other.getClass().getName());
+      }
+
+      int lastComparison = 0;
+
+      lastComparison = java.lang.Boolean.compare(isSetBid(), other.isSetBid());
+      if (lastComparison != 0) {
+        return lastComparison;
+      }
+      if (isSetBid()) {
+        lastComparison = com.jetbrains.cef.remote.thrift.TBaseHelper.compareTo(this.bid, other.bid);
+        if (lastComparison != 0) {
+          return lastComparison;
+        }
+      }
+      lastComparison = java.lang.Boolean.compare(isSetIcon_urls(), other.isSetIcon_urls());
+      if (lastComparison != 0) {
+        return lastComparison;
+      }
+      if (isSetIcon_urls()) {
+        lastComparison = com.jetbrains.cef.remote.thrift.TBaseHelper.compareTo(this.icon_urls, other.icon_urls);
+        if (lastComparison != 0) {
+          return lastComparison;
+        }
+      }
+      return 0;
+    }
+
+    @com.jetbrains.cef.remote.thrift.annotation.Nullable
+    @Override
+    public _Fields fieldForId(int fieldId) {
+      return _Fields.findByThriftId(fieldId);
+    }
+
+    @Override
+    public void read(com.jetbrains.cef.remote.thrift.protocol.TProtocol iprot) throws com.jetbrains.cef.remote.thrift.TException {
+      scheme(iprot).read(iprot, this);
+    }
+
+    @Override
+    public void write(com.jetbrains.cef.remote.thrift.protocol.TProtocol oprot) throws com.jetbrains.cef.remote.thrift.TException {
+      scheme(oprot).write(oprot, this);
+    }
+
+    @Override
+    public java.lang.String toString() {
+      java.lang.StringBuilder sb = new java.lang.StringBuilder("DisplayHandler_OnFaviconURLChange_args(");
+      boolean first = true;
+
+      sb.append("bid:");
+      sb.append(this.bid);
+      first = false;
+      if (!first) sb.append(", ");
+      sb.append("icon_urls:");
+      if (this.icon_urls == null) {
+        sb.append("null");
+      } else {
+        sb.append(this.icon_urls);
+      }
+      first = false;
+      sb.append(")");
+      return sb.toString();
+    }
+
+    public void validate() throws com.jetbrains.cef.remote.thrift.TException {
+      // check for required fields
+      // check for sub-struct validity
+    }
+
+    private void writeObject(java.io.ObjectOutputStream out) throws java.io.IOException {
+      try {
+        write(new com.jetbrains.cef.remote.thrift.protocol.TCompactProtocol(new com.jetbrains.cef.remote.thrift.transport.TIOStreamTransport(out)));
+      } catch (com.jetbrains.cef.remote.thrift.TException te) {
+        throw new java.io.IOException(te);
+      }
+    }
+
+    private void readObject(java.io.ObjectInputStream in) throws java.io.IOException, java.lang.ClassNotFoundException {
+      try {
+        // it doesn't seem like you should have to do this, but java serialization is wacky, and doesn't call the default constructor.
+        __isset_bitfield = 0;
+        read(new com.jetbrains.cef.remote.thrift.protocol.TCompactProtocol(new com.jetbrains.cef.remote.thrift.transport.TIOStreamTransport(in)));
+      } catch (com.jetbrains.cef.remote.thrift.TException te) {
+        throw new java.io.IOException(te);
+      }
+    }
+
+    private static class DisplayHandler_OnFaviconURLChange_argsStandardSchemeFactory implements com.jetbrains.cef.remote.thrift.scheme.SchemeFactory {
+      @Override
+      public DisplayHandler_OnFaviconURLChange_argsStandardScheme getScheme() {
+        return new DisplayHandler_OnFaviconURLChange_argsStandardScheme();
+      }
+    }
+
+    private static class DisplayHandler_OnFaviconURLChange_argsStandardScheme extends com.jetbrains.cef.remote.thrift.scheme.StandardScheme<DisplayHandler_OnFaviconURLChange_args> {
+
+      @Override
+      public void read(com.jetbrains.cef.remote.thrift.protocol.TProtocol iprot, DisplayHandler_OnFaviconURLChange_args struct) throws com.jetbrains.cef.remote.thrift.TException {
+        iprot.incrementRecursionDepth();
+        try {
+          com.jetbrains.cef.remote.thrift.protocol.TField schemeField;
+          iprot.readStructBegin();
+          while (true)
+          {
+            schemeField = iprot.readFieldBegin();
+            if (schemeField.type == com.jetbrains.cef.remote.thrift.protocol.TType.STOP) { 
+              break;
+            }
+            switch (schemeField.id) {
+              case 1: // BID
+                if (schemeField.type == com.jetbrains.cef.remote.thrift.protocol.TType.I32) {
+                  struct.bid = iprot.readI32();
+                  struct.setBidIsSet(true);
+                } else { 
+                  com.jetbrains.cef.remote.thrift.protocol.TProtocolUtil.skip(iprot, schemeField.type);
+                }
+                break;
+              case 2: // ICON_URLS
+                if (schemeField.type == com.jetbrains.cef.remote.thrift.protocol.TType.LIST) {
+                  {
+                    com.jetbrains.cef.remote.thrift.protocol.TList _list16 = iprot.readListBegin();
+                    struct.icon_urls = new java.util.ArrayList<java.lang.String>(_list16.size);
+                    @com.jetbrains.cef.remote.thrift.annotation.Nullable java.lang.String _elem17;
+                    for (int _i18 = 0; _i18 < _list16.size; ++_i18)
+                    {
+                      _elem17 = iprot.readString();
+                      struct.icon_urls.add(_elem17);
+                    }
+                    iprot.readListEnd();
+                  }
+                  struct.setIcon_urlsIsSet(true);
+                } else { 
+                  com.jetbrains.cef.remote.thrift.protocol.TProtocolUtil.skip(iprot, schemeField.type);
+                }
+                break;
+              default:
+                com.jetbrains.cef.remote.thrift.protocol.TProtocolUtil.skip(iprot, schemeField.type);
+            }
+            iprot.readFieldEnd();
+          }
+          iprot.readStructEnd();
+
+          // check for required fields of primitive type, which can't be checked in the validate method
+          struct.validate();
+        } finally {
+          iprot.decrementRecursionDepth();
+        }
+      }
+
+      @Override
+      public void write(com.jetbrains.cef.remote.thrift.protocol.TProtocol oprot, DisplayHandler_OnFaviconURLChange_args struct) throws com.jetbrains.cef.remote.thrift.TException {
+        struct.validate();
+
+        oprot.writeStructBegin(STRUCT_DESC);
+        oprot.writeFieldBegin(BID_FIELD_DESC);
+        oprot.writeI32(struct.bid);
+        oprot.writeFieldEnd();
+        if (struct.icon_urls != null) {
+          oprot.writeFieldBegin(ICON_URLS_FIELD_DESC);
+          {
+            oprot.writeListBegin(new com.jetbrains.cef.remote.thrift.protocol.TList(com.jetbrains.cef.remote.thrift.protocol.TType.STRING, struct.icon_urls.size()));
+            for (java.lang.String _iter19 : struct.icon_urls)
+            {
+              oprot.writeString(_iter19);
+            }
+            oprot.writeListEnd();
+          }
+          oprot.writeFieldEnd();
+        }
+        oprot.writeFieldStop();
+        oprot.writeStructEnd();
+      }
+
+    }
+
+    private static class DisplayHandler_OnFaviconURLChange_argsTupleSchemeFactory implements com.jetbrains.cef.remote.thrift.scheme.SchemeFactory {
+      @Override
+      public DisplayHandler_OnFaviconURLChange_argsTupleScheme getScheme() {
+        return new DisplayHandler_OnFaviconURLChange_argsTupleScheme();
+      }
+    }
+
+    private static class DisplayHandler_OnFaviconURLChange_argsTupleScheme extends com.jetbrains.cef.remote.thrift.scheme.TupleScheme<DisplayHandler_OnFaviconURLChange_args> {
+
+      @Override
+      public void write(com.jetbrains.cef.remote.thrift.protocol.TProtocol prot, DisplayHandler_OnFaviconURLChange_args struct) throws com.jetbrains.cef.remote.thrift.TException {
+        com.jetbrains.cef.remote.thrift.protocol.TTupleProtocol oprot = (com.jetbrains.cef.remote.thrift.protocol.TTupleProtocol) prot;
+        java.util.BitSet optionals = new java.util.BitSet();
+        if (struct.isSetBid()) {
+          optionals.set(0);
+        }
+        if (struct.isSetIcon_urls()) {
+          optionals.set(1);
+        }
+        oprot.writeBitSet(optionals, 2);
+        if (struct.isSetBid()) {
+          oprot.writeI32(struct.bid);
+        }
+        if (struct.isSetIcon_urls()) {
+          {
+            oprot.writeI32(struct.icon_urls.size());
+            for (java.lang.String _iter20 : struct.icon_urls)
+            {
+              oprot.writeString(_iter20);
+            }
+          }
+        }
+      }
+
+      @Override
+      public void read(com.jetbrains.cef.remote.thrift.protocol.TProtocol prot, DisplayHandler_OnFaviconURLChange_args struct) throws com.jetbrains.cef.remote.thrift.TException {
+        prot.incrementRecursionDepth();
+        try {
+          com.jetbrains.cef.remote.thrift.protocol.TTupleProtocol iprot = (com.jetbrains.cef.remote.thrift.protocol.TTupleProtocol) prot;
+          java.util.BitSet incoming = iprot.readBitSet(2);
+          if (incoming.get(0)) {
+            struct.bid = iprot.readI32();
+            struct.setBidIsSet(true);
+          }
+          if (incoming.get(1)) {
+            {
+              com.jetbrains.cef.remote.thrift.protocol.TList _list21 = iprot.readListBegin(com.jetbrains.cef.remote.thrift.protocol.TType.STRING);
+              struct.icon_urls = new java.util.ArrayList<java.lang.String>(_list21.size);
+              @com.jetbrains.cef.remote.thrift.annotation.Nullable java.lang.String _elem22;
+              for (int _i23 = 0; _i23 < _list21.size; ++_i23)
+              {
+                _elem22 = iprot.readString();
+                struct.icon_urls.add(_elem22);
+              }
+            }
+            struct.setIcon_urlsIsSet(true);
+          }
+        } finally {
+          prot.decrementRecursionDepth();
+        }
+      }
+    }
+
+    private static <S extends com.jetbrains.cef.remote.thrift.scheme.IScheme> S scheme(com.jetbrains.cef.remote.thrift.protocol.TProtocol proto) {
+      return (com.jetbrains.cef.remote.thrift.scheme.StandardScheme.class.equals(proto.getScheme()) ? STANDARD_SCHEME_FACTORY : TUPLE_SCHEME_FACTORY).getScheme();
+    }
+  }
+
+  @SuppressWarnings({"cast", "rawtypes", "serial", "unchecked", "unused"})
   public static class DisplayHandler_OnFullscreenModeChange_args implements com.jetbrains.cef.remote.thrift.TBase<DisplayHandler_OnFullscreenModeChange_args, DisplayHandler_OnFullscreenModeChange_args._Fields>, java.io.Serializable, Cloneable, Comparable<DisplayHandler_OnFullscreenModeChange_args>   {
     private static final com.jetbrains.cef.remote.thrift.protocol.TStruct STRUCT_DESC = new com.jetbrains.cef.remote.thrift.protocol.TStruct("DisplayHandler_OnFullscreenModeChange_args");
 
@@ -45700,13 +46374,13 @@ public class ClientHandlers {
               case 5: // COOKIE
                 if (schemeField.type == com.jetbrains.cef.remote.thrift.protocol.TType.LIST) {
                   {
-                    com.jetbrains.cef.remote.thrift.protocol.TList _list16 = iprot.readListBegin();
-                    struct.cookie = new java.util.ArrayList<java.lang.String>(_list16.size);
-                    @com.jetbrains.cef.remote.thrift.annotation.Nullable java.lang.String _elem17;
-                    for (int _i18 = 0; _i18 < _list16.size; ++_i18)
+                    com.jetbrains.cef.remote.thrift.protocol.TList _list24 = iprot.readListBegin();
+                    struct.cookie = new java.util.ArrayList<java.lang.String>(_list24.size);
+                    @com.jetbrains.cef.remote.thrift.annotation.Nullable java.lang.String _elem25;
+                    for (int _i26 = 0; _i26 < _list24.size; ++_i26)
                     {
-                      _elem17 = iprot.readString();
-                      struct.cookie.add(_elem17);
+                      _elem25 = iprot.readString();
+                      struct.cookie.add(_elem25);
                     }
                     iprot.readListEnd();
                   }
@@ -45754,9 +46428,9 @@ public class ClientHandlers {
           oprot.writeFieldBegin(COOKIE_FIELD_DESC);
           {
             oprot.writeListBegin(new com.jetbrains.cef.remote.thrift.protocol.TList(com.jetbrains.cef.remote.thrift.protocol.TType.STRING, struct.cookie.size()));
-            for (java.lang.String _iter19 : struct.cookie)
+            for (java.lang.String _iter27 : struct.cookie)
             {
-              oprot.writeString(_iter19);
+              oprot.writeString(_iter27);
             }
             oprot.writeListEnd();
           }
@@ -45812,9 +46486,9 @@ public class ClientHandlers {
         if (struct.isSetCookie()) {
           {
             oprot.writeI32(struct.cookie.size());
-            for (java.lang.String _iter20 : struct.cookie)
+            for (java.lang.String _iter28 : struct.cookie)
             {
-              oprot.writeString(_iter20);
+              oprot.writeString(_iter28);
             }
           }
         }
@@ -45846,13 +46520,13 @@ public class ClientHandlers {
           }
           if (incoming.get(4)) {
             {
-              com.jetbrains.cef.remote.thrift.protocol.TList _list21 = iprot.readListBegin(com.jetbrains.cef.remote.thrift.protocol.TType.STRING);
-              struct.cookie = new java.util.ArrayList<java.lang.String>(_list21.size);
-              @com.jetbrains.cef.remote.thrift.annotation.Nullable java.lang.String _elem22;
-              for (int _i23 = 0; _i23 < _list21.size; ++_i23)
+              com.jetbrains.cef.remote.thrift.protocol.TList _list29 = iprot.readListBegin(com.jetbrains.cef.remote.thrift.protocol.TType.STRING);
+              struct.cookie = new java.util.ArrayList<java.lang.String>(_list29.size);
+              @com.jetbrains.cef.remote.thrift.annotation.Nullable java.lang.String _elem30;
+              for (int _i31 = 0; _i31 < _list29.size; ++_i31)
               {
-                _elem22 = iprot.readString();
-                struct.cookie.add(_elem22);
+                _elem30 = iprot.readString();
+                struct.cookie.add(_elem30);
               }
             }
             struct.setCookieIsSet(true);
@@ -47034,13 +47708,13 @@ public class ClientHandlers {
               case 6: // COOKIE
                 if (schemeField.type == com.jetbrains.cef.remote.thrift.protocol.TType.LIST) {
                   {
-                    com.jetbrains.cef.remote.thrift.protocol.TList _list24 = iprot.readListBegin();
-                    struct.cookie = new java.util.ArrayList<java.lang.String>(_list24.size);
-                    @com.jetbrains.cef.remote.thrift.annotation.Nullable java.lang.String _elem25;
-                    for (int _i26 = 0; _i26 < _list24.size; ++_i26)
+                    com.jetbrains.cef.remote.thrift.protocol.TList _list32 = iprot.readListBegin();
+                    struct.cookie = new java.util.ArrayList<java.lang.String>(_list32.size);
+                    @com.jetbrains.cef.remote.thrift.annotation.Nullable java.lang.String _elem33;
+                    for (int _i34 = 0; _i34 < _list32.size; ++_i34)
                     {
-                      _elem25 = iprot.readString();
-                      struct.cookie.add(_elem25);
+                      _elem33 = iprot.readString();
+                      struct.cookie.add(_elem33);
                     }
                     iprot.readListEnd();
                   }
@@ -47093,9 +47767,9 @@ public class ClientHandlers {
           oprot.writeFieldBegin(COOKIE_FIELD_DESC);
           {
             oprot.writeListBegin(new com.jetbrains.cef.remote.thrift.protocol.TList(com.jetbrains.cef.remote.thrift.protocol.TType.STRING, struct.cookie.size()));
-            for (java.lang.String _iter27 : struct.cookie)
+            for (java.lang.String _iter35 : struct.cookie)
             {
-              oprot.writeString(_iter27);
+              oprot.writeString(_iter35);
             }
             oprot.writeListEnd();
           }
@@ -47157,9 +47831,9 @@ public class ClientHandlers {
         if (struct.isSetCookie()) {
           {
             oprot.writeI32(struct.cookie.size());
-            for (java.lang.String _iter28 : struct.cookie)
+            for (java.lang.String _iter36 : struct.cookie)
             {
-              oprot.writeString(_iter28);
+              oprot.writeString(_iter36);
             }
           }
         }
@@ -47196,13 +47870,13 @@ public class ClientHandlers {
           }
           if (incoming.get(5)) {
             {
-              com.jetbrains.cef.remote.thrift.protocol.TList _list29 = iprot.readListBegin(com.jetbrains.cef.remote.thrift.protocol.TType.STRING);
-              struct.cookie = new java.util.ArrayList<java.lang.String>(_list29.size);
-              @com.jetbrains.cef.remote.thrift.annotation.Nullable java.lang.String _elem30;
-              for (int _i31 = 0; _i31 < _list29.size; ++_i31)
+              com.jetbrains.cef.remote.thrift.protocol.TList _list37 = iprot.readListBegin(com.jetbrains.cef.remote.thrift.protocol.TType.STRING);
+              struct.cookie = new java.util.ArrayList<java.lang.String>(_list37.size);
+              @com.jetbrains.cef.remote.thrift.annotation.Nullable java.lang.String _elem38;
+              for (int _i39 = 0; _i39 < _list37.size; ++_i39)
               {
-                _elem30 = iprot.readString();
-                struct.cookie.add(_elem30);
+                _elem38 = iprot.readString();
+                struct.cookie.add(_elem38);
               }
             }
             struct.setCookieIsSet(true);
@@ -59255,14 +59929,14 @@ public class ClientHandlers {
               case 4: // MENU_MODEL
                 if (schemeField.type == com.jetbrains.cef.remote.thrift.protocol.TType.LIST) {
                   {
-                    com.jetbrains.cef.remote.thrift.protocol.TList _list32 = iprot.readListBegin();
-                    struct.menu_model = new java.util.ArrayList<MenuItem>(_list32.size);
-                    @com.jetbrains.cef.remote.thrift.annotation.Nullable MenuItem _elem33;
-                    for (int _i34 = 0; _i34 < _list32.size; ++_i34)
+                    com.jetbrains.cef.remote.thrift.protocol.TList _list40 = iprot.readListBegin();
+                    struct.menu_model = new java.util.ArrayList<MenuItem>(_list40.size);
+                    @com.jetbrains.cef.remote.thrift.annotation.Nullable MenuItem _elem41;
+                    for (int _i42 = 0; _i42 < _list40.size; ++_i42)
                     {
-                      _elem33 = new MenuItem();
-                      _elem33.read(iprot);
-                      struct.menu_model.add(_elem33);
+                      _elem41 = new MenuItem();
+                      _elem41.read(iprot);
+                      struct.menu_model.add(_elem41);
                     }
                     iprot.readListEnd();
                   }
@@ -59307,9 +59981,9 @@ public class ClientHandlers {
           oprot.writeFieldBegin(MENU_MODEL_FIELD_DESC);
           {
             oprot.writeListBegin(new com.jetbrains.cef.remote.thrift.protocol.TList(com.jetbrains.cef.remote.thrift.protocol.TType.STRUCT, struct.menu_model.size()));
-            for (MenuItem _iter35 : struct.menu_model)
+            for (MenuItem _iter43 : struct.menu_model)
             {
-              _iter35.write(oprot);
+              _iter43.write(oprot);
             }
             oprot.writeListEnd();
           }
@@ -59359,9 +60033,9 @@ public class ClientHandlers {
         if (struct.isSetMenu_model()) {
           {
             oprot.writeI32(struct.menu_model.size());
-            for (MenuItem _iter36 : struct.menu_model)
+            for (MenuItem _iter44 : struct.menu_model)
             {
-              _iter36.write(oprot);
+              _iter44.write(oprot);
             }
           }
         }
@@ -59389,14 +60063,14 @@ public class ClientHandlers {
           }
           if (incoming.get(3)) {
             {
-              com.jetbrains.cef.remote.thrift.protocol.TList _list37 = iprot.readListBegin(com.jetbrains.cef.remote.thrift.protocol.TType.STRUCT);
-              struct.menu_model = new java.util.ArrayList<MenuItem>(_list37.size);
-              @com.jetbrains.cef.remote.thrift.annotation.Nullable MenuItem _elem38;
-              for (int _i39 = 0; _i39 < _list37.size; ++_i39)
+              com.jetbrains.cef.remote.thrift.protocol.TList _list45 = iprot.readListBegin(com.jetbrains.cef.remote.thrift.protocol.TType.STRUCT);
+              struct.menu_model = new java.util.ArrayList<MenuItem>(_list45.size);
+              @com.jetbrains.cef.remote.thrift.annotation.Nullable MenuItem _elem46;
+              for (int _i47 = 0; _i47 < _list45.size; ++_i47)
               {
-                _elem38 = new MenuItem();
-                _elem38.read(iprot);
-                struct.menu_model.add(_elem38);
+                _elem46 = new MenuItem();
+                _elem46.read(iprot);
+                struct.menu_model.add(_elem46);
               }
             }
             struct.setMenu_modelIsSet(true);
@@ -59743,14 +60417,14 @@ public class ClientHandlers {
               case 0: // SUCCESS
                 if (schemeField.type == com.jetbrains.cef.remote.thrift.protocol.TType.LIST) {
                   {
-                    com.jetbrains.cef.remote.thrift.protocol.TList _list40 = iprot.readListBegin();
-                    struct.success = new java.util.ArrayList<MenuItem>(_list40.size);
-                    @com.jetbrains.cef.remote.thrift.annotation.Nullable MenuItem _elem41;
-                    for (int _i42 = 0; _i42 < _list40.size; ++_i42)
+                    com.jetbrains.cef.remote.thrift.protocol.TList _list48 = iprot.readListBegin();
+                    struct.success = new java.util.ArrayList<MenuItem>(_list48.size);
+                    @com.jetbrains.cef.remote.thrift.annotation.Nullable MenuItem _elem49;
+                    for (int _i50 = 0; _i50 < _list48.size; ++_i50)
                     {
-                      _elem41 = new MenuItem();
-                      _elem41.read(iprot);
-                      struct.success.add(_elem41);
+                      _elem49 = new MenuItem();
+                      _elem49.read(iprot);
+                      struct.success.add(_elem49);
                     }
                     iprot.readListEnd();
                   }
@@ -59782,9 +60456,9 @@ public class ClientHandlers {
           oprot.writeFieldBegin(SUCCESS_FIELD_DESC);
           {
             oprot.writeListBegin(new com.jetbrains.cef.remote.thrift.protocol.TList(com.jetbrains.cef.remote.thrift.protocol.TType.STRUCT, struct.success.size()));
-            for (MenuItem _iter43 : struct.success)
+            for (MenuItem _iter51 : struct.success)
             {
-              _iter43.write(oprot);
+              _iter51.write(oprot);
             }
             oprot.writeListEnd();
           }
@@ -59816,9 +60490,9 @@ public class ClientHandlers {
         if (struct.isSetSuccess()) {
           {
             oprot.writeI32(struct.success.size());
-            for (MenuItem _iter44 : struct.success)
+            for (MenuItem _iter52 : struct.success)
             {
-              _iter44.write(oprot);
+              _iter52.write(oprot);
             }
           }
         }
@@ -59832,14 +60506,14 @@ public class ClientHandlers {
           java.util.BitSet incoming = iprot.readBitSet(1);
           if (incoming.get(0)) {
             {
-              com.jetbrains.cef.remote.thrift.protocol.TList _list45 = iprot.readListBegin(com.jetbrains.cef.remote.thrift.protocol.TType.STRUCT);
-              struct.success = new java.util.ArrayList<MenuItem>(_list45.size);
-              @com.jetbrains.cef.remote.thrift.annotation.Nullable MenuItem _elem46;
-              for (int _i47 = 0; _i47 < _list45.size; ++_i47)
+              com.jetbrains.cef.remote.thrift.protocol.TList _list53 = iprot.readListBegin(com.jetbrains.cef.remote.thrift.protocol.TType.STRUCT);
+              struct.success = new java.util.ArrayList<MenuItem>(_list53.size);
+              @com.jetbrains.cef.remote.thrift.annotation.Nullable MenuItem _elem54;
+              for (int _i55 = 0; _i55 < _list53.size; ++_i55)
               {
-                _elem46 = new MenuItem();
-                _elem46.read(iprot);
-                struct.success.add(_elem46);
+                _elem54 = new MenuItem();
+                _elem54.read(iprot);
+                struct.success.add(_elem54);
               }
             }
             struct.setSuccessIsSet(true);
@@ -60547,14 +61221,14 @@ public class ClientHandlers {
               case 4: // MODEL
                 if (schemeField.type == com.jetbrains.cef.remote.thrift.protocol.TType.LIST) {
                   {
-                    com.jetbrains.cef.remote.thrift.protocol.TList _list48 = iprot.readListBegin();
-                    struct.model = new java.util.ArrayList<MenuItem>(_list48.size);
-                    @com.jetbrains.cef.remote.thrift.annotation.Nullable MenuItem _elem49;
-                    for (int _i50 = 0; _i50 < _list48.size; ++_i50)
+                    com.jetbrains.cef.remote.thrift.protocol.TList _list56 = iprot.readListBegin();
+                    struct.model = new java.util.ArrayList<MenuItem>(_list56.size);
+                    @com.jetbrains.cef.remote.thrift.annotation.Nullable MenuItem _elem57;
+                    for (int _i58 = 0; _i58 < _list56.size; ++_i58)
                     {
-                      _elem49 = new MenuItem();
-                      _elem49.read(iprot);
-                      struct.model.add(_elem49);
+                      _elem57 = new MenuItem();
+                      _elem57.read(iprot);
+                      struct.model.add(_elem57);
                     }
                     iprot.readListEnd();
                   }
@@ -60608,9 +61282,9 @@ public class ClientHandlers {
           oprot.writeFieldBegin(MODEL_FIELD_DESC);
           {
             oprot.writeListBegin(new com.jetbrains.cef.remote.thrift.protocol.TList(com.jetbrains.cef.remote.thrift.protocol.TType.STRUCT, struct.model.size()));
-            for (MenuItem _iter51 : struct.model)
+            for (MenuItem _iter59 : struct.model)
             {
-              _iter51.write(oprot);
+              _iter59.write(oprot);
             }
             oprot.writeListEnd();
           }
@@ -60668,9 +61342,9 @@ public class ClientHandlers {
         if (struct.isSetModel()) {
           {
             oprot.writeI32(struct.model.size());
-            for (MenuItem _iter52 : struct.model)
+            for (MenuItem _iter60 : struct.model)
             {
-              _iter52.write(oprot);
+              _iter60.write(oprot);
             }
           }
         }
@@ -60701,14 +61375,14 @@ public class ClientHandlers {
           }
           if (incoming.get(3)) {
             {
-              com.jetbrains.cef.remote.thrift.protocol.TList _list53 = iprot.readListBegin(com.jetbrains.cef.remote.thrift.protocol.TType.STRUCT);
-              struct.model = new java.util.ArrayList<MenuItem>(_list53.size);
-              @com.jetbrains.cef.remote.thrift.annotation.Nullable MenuItem _elem54;
-              for (int _i55 = 0; _i55 < _list53.size; ++_i55)
+              com.jetbrains.cef.remote.thrift.protocol.TList _list61 = iprot.readListBegin(com.jetbrains.cef.remote.thrift.protocol.TType.STRUCT);
+              struct.model = new java.util.ArrayList<MenuItem>(_list61.size);
+              @com.jetbrains.cef.remote.thrift.annotation.Nullable MenuItem _elem62;
+              for (int _i63 = 0; _i63 < _list61.size; ++_i63)
               {
-                _elem54 = new MenuItem();
-                _elem54.read(iprot);
-                struct.model.add(_elem54);
+                _elem62 = new MenuItem();
+                _elem62.read(iprot);
+                struct.model.add(_elem62);
               }
             }
             struct.setModelIsSet(true);
@@ -76300,13 +76974,13 @@ public class ClientHandlers {
               case 2: // FILE_PATHS
                 if (schemeField.type == com.jetbrains.cef.remote.thrift.protocol.TType.LIST) {
                   {
-                    com.jetbrains.cef.remote.thrift.protocol.TList _list56 = iprot.readListBegin();
-                    struct.filePaths = new java.util.ArrayList<java.lang.String>(_list56.size);
-                    @com.jetbrains.cef.remote.thrift.annotation.Nullable java.lang.String _elem57;
-                    for (int _i58 = 0; _i58 < _list56.size; ++_i58)
+                    com.jetbrains.cef.remote.thrift.protocol.TList _list64 = iprot.readListBegin();
+                    struct.filePaths = new java.util.ArrayList<java.lang.String>(_list64.size);
+                    @com.jetbrains.cef.remote.thrift.annotation.Nullable java.lang.String _elem65;
+                    for (int _i66 = 0; _i66 < _list64.size; ++_i66)
                     {
-                      _elem57 = iprot.readString();
-                      struct.filePaths.add(_elem57);
+                      _elem65 = iprot.readString();
+                      struct.filePaths.add(_elem65);
                     }
                     iprot.readListEnd();
                   }
@@ -76341,9 +77015,9 @@ public class ClientHandlers {
           oprot.writeFieldBegin(FILE_PATHS_FIELD_DESC);
           {
             oprot.writeListBegin(new com.jetbrains.cef.remote.thrift.protocol.TList(com.jetbrains.cef.remote.thrift.protocol.TType.STRING, struct.filePaths.size()));
-            for (java.lang.String _iter59 : struct.filePaths)
+            for (java.lang.String _iter67 : struct.filePaths)
             {
-              oprot.writeString(_iter59);
+              oprot.writeString(_iter67);
             }
             oprot.writeListEnd();
           }
@@ -76381,9 +77055,9 @@ public class ClientHandlers {
         if (struct.isSetFilePaths()) {
           {
             oprot.writeI32(struct.filePaths.size());
-            for (java.lang.String _iter60 : struct.filePaths)
+            for (java.lang.String _iter68 : struct.filePaths)
             {
-              oprot.writeString(_iter60);
+              oprot.writeString(_iter68);
             }
           }
         }
@@ -76401,13 +77075,13 @@ public class ClientHandlers {
           }
           if (incoming.get(1)) {
             {
-              com.jetbrains.cef.remote.thrift.protocol.TList _list61 = iprot.readListBegin(com.jetbrains.cef.remote.thrift.protocol.TType.STRING);
-              struct.filePaths = new java.util.ArrayList<java.lang.String>(_list61.size);
-              @com.jetbrains.cef.remote.thrift.annotation.Nullable java.lang.String _elem62;
-              for (int _i63 = 0; _i63 < _list61.size; ++_i63)
+              com.jetbrains.cef.remote.thrift.protocol.TList _list69 = iprot.readListBegin(com.jetbrains.cef.remote.thrift.protocol.TType.STRING);
+              struct.filePaths = new java.util.ArrayList<java.lang.String>(_list69.size);
+              @com.jetbrains.cef.remote.thrift.annotation.Nullable java.lang.String _elem70;
+              for (int _i71 = 0; _i71 < _list69.size; ++_i71)
               {
-                _elem62 = iprot.readString();
-                struct.filePaths.add(_elem62);
+                _elem70 = iprot.readString();
+                struct.filePaths.add(_elem70);
               }
             }
             struct.setFilePathsIsSet(true);
@@ -77394,13 +78068,13 @@ public class ClientHandlers {
               case 5: // ACCEPT_FILTERS
                 if (schemeField.type == com.jetbrains.cef.remote.thrift.protocol.TType.LIST) {
                   {
-                    com.jetbrains.cef.remote.thrift.protocol.TList _list64 = iprot.readListBegin();
-                    struct.acceptFilters = new java.util.ArrayList<java.lang.String>(_list64.size);
-                    @com.jetbrains.cef.remote.thrift.annotation.Nullable java.lang.String _elem65;
-                    for (int _i66 = 0; _i66 < _list64.size; ++_i66)
+                    com.jetbrains.cef.remote.thrift.protocol.TList _list72 = iprot.readListBegin();
+                    struct.acceptFilters = new java.util.ArrayList<java.lang.String>(_list72.size);
+                    @com.jetbrains.cef.remote.thrift.annotation.Nullable java.lang.String _elem73;
+                    for (int _i74 = 0; _i74 < _list72.size; ++_i74)
                     {
-                      _elem65 = iprot.readString();
-                      struct.acceptFilters.add(_elem65);
+                      _elem73 = iprot.readString();
+                      struct.acceptFilters.add(_elem73);
                     }
                     iprot.readListEnd();
                   }
@@ -77412,13 +78086,13 @@ public class ClientHandlers {
               case 6: // ACCEPT_EXTENSIONS
                 if (schemeField.type == com.jetbrains.cef.remote.thrift.protocol.TType.LIST) {
                   {
-                    com.jetbrains.cef.remote.thrift.protocol.TList _list67 = iprot.readListBegin();
-                    struct.acceptExtensions = new java.util.ArrayList<java.lang.String>(_list67.size);
-                    @com.jetbrains.cef.remote.thrift.annotation.Nullable java.lang.String _elem68;
-                    for (int _i69 = 0; _i69 < _list67.size; ++_i69)
+                    com.jetbrains.cef.remote.thrift.protocol.TList _list75 = iprot.readListBegin();
+                    struct.acceptExtensions = new java.util.ArrayList<java.lang.String>(_list75.size);
+                    @com.jetbrains.cef.remote.thrift.annotation.Nullable java.lang.String _elem76;
+                    for (int _i77 = 0; _i77 < _list75.size; ++_i77)
                     {
-                      _elem68 = iprot.readString();
-                      struct.acceptExtensions.add(_elem68);
+                      _elem76 = iprot.readString();
+                      struct.acceptExtensions.add(_elem76);
                     }
                     iprot.readListEnd();
                   }
@@ -77430,13 +78104,13 @@ public class ClientHandlers {
               case 7: // ACCEPT_DESCRIPTIONS
                 if (schemeField.type == com.jetbrains.cef.remote.thrift.protocol.TType.LIST) {
                   {
-                    com.jetbrains.cef.remote.thrift.protocol.TList _list70 = iprot.readListBegin();
-                    struct.acceptDescriptions = new java.util.ArrayList<java.lang.String>(_list70.size);
-                    @com.jetbrains.cef.remote.thrift.annotation.Nullable java.lang.String _elem71;
-                    for (int _i72 = 0; _i72 < _list70.size; ++_i72)
+                    com.jetbrains.cef.remote.thrift.protocol.TList _list78 = iprot.readListBegin();
+                    struct.acceptDescriptions = new java.util.ArrayList<java.lang.String>(_list78.size);
+                    @com.jetbrains.cef.remote.thrift.annotation.Nullable java.lang.String _elem79;
+                    for (int _i80 = 0; _i80 < _list78.size; ++_i80)
                     {
-                      _elem71 = iprot.readString();
-                      struct.acceptDescriptions.add(_elem71);
+                      _elem79 = iprot.readString();
+                      struct.acceptDescriptions.add(_elem79);
                     }
                     iprot.readListEnd();
                   }
@@ -77495,9 +78169,9 @@ public class ClientHandlers {
           oprot.writeFieldBegin(ACCEPT_FILTERS_FIELD_DESC);
           {
             oprot.writeListBegin(new com.jetbrains.cef.remote.thrift.protocol.TList(com.jetbrains.cef.remote.thrift.protocol.TType.STRING, struct.acceptFilters.size()));
-            for (java.lang.String _iter73 : struct.acceptFilters)
+            for (java.lang.String _iter81 : struct.acceptFilters)
             {
-              oprot.writeString(_iter73);
+              oprot.writeString(_iter81);
             }
             oprot.writeListEnd();
           }
@@ -77507,9 +78181,9 @@ public class ClientHandlers {
           oprot.writeFieldBegin(ACCEPT_EXTENSIONS_FIELD_DESC);
           {
             oprot.writeListBegin(new com.jetbrains.cef.remote.thrift.protocol.TList(com.jetbrains.cef.remote.thrift.protocol.TType.STRING, struct.acceptExtensions.size()));
-            for (java.lang.String _iter74 : struct.acceptExtensions)
+            for (java.lang.String _iter82 : struct.acceptExtensions)
             {
-              oprot.writeString(_iter74);
+              oprot.writeString(_iter82);
             }
             oprot.writeListEnd();
           }
@@ -77519,9 +78193,9 @@ public class ClientHandlers {
           oprot.writeFieldBegin(ACCEPT_DESCRIPTIONS_FIELD_DESC);
           {
             oprot.writeListBegin(new com.jetbrains.cef.remote.thrift.protocol.TList(com.jetbrains.cef.remote.thrift.protocol.TType.STRING, struct.acceptDescriptions.size()));
-            for (java.lang.String _iter75 : struct.acceptDescriptions)
+            for (java.lang.String _iter83 : struct.acceptDescriptions)
             {
-              oprot.writeString(_iter75);
+              oprot.writeString(_iter83);
             }
             oprot.writeListEnd();
           }
@@ -77591,27 +78265,27 @@ public class ClientHandlers {
         if (struct.isSetAcceptFilters()) {
           {
             oprot.writeI32(struct.acceptFilters.size());
-            for (java.lang.String _iter76 : struct.acceptFilters)
+            for (java.lang.String _iter84 : struct.acceptFilters)
             {
-              oprot.writeString(_iter76);
+              oprot.writeString(_iter84);
             }
           }
         }
         if (struct.isSetAcceptExtensions()) {
           {
             oprot.writeI32(struct.acceptExtensions.size());
-            for (java.lang.String _iter77 : struct.acceptExtensions)
+            for (java.lang.String _iter85 : struct.acceptExtensions)
             {
-              oprot.writeString(_iter77);
+              oprot.writeString(_iter85);
             }
           }
         }
         if (struct.isSetAcceptDescriptions()) {
           {
             oprot.writeI32(struct.acceptDescriptions.size());
-            for (java.lang.String _iter78 : struct.acceptDescriptions)
+            for (java.lang.String _iter86 : struct.acceptDescriptions)
             {
-              oprot.writeString(_iter78);
+              oprot.writeString(_iter86);
             }
           }
         }
@@ -77644,39 +78318,39 @@ public class ClientHandlers {
           }
           if (incoming.get(4)) {
             {
-              com.jetbrains.cef.remote.thrift.protocol.TList _list79 = iprot.readListBegin(com.jetbrains.cef.remote.thrift.protocol.TType.STRING);
-              struct.acceptFilters = new java.util.ArrayList<java.lang.String>(_list79.size);
-              @com.jetbrains.cef.remote.thrift.annotation.Nullable java.lang.String _elem80;
-              for (int _i81 = 0; _i81 < _list79.size; ++_i81)
+              com.jetbrains.cef.remote.thrift.protocol.TList _list87 = iprot.readListBegin(com.jetbrains.cef.remote.thrift.protocol.TType.STRING);
+              struct.acceptFilters = new java.util.ArrayList<java.lang.String>(_list87.size);
+              @com.jetbrains.cef.remote.thrift.annotation.Nullable java.lang.String _elem88;
+              for (int _i89 = 0; _i89 < _list87.size; ++_i89)
               {
-                _elem80 = iprot.readString();
-                struct.acceptFilters.add(_elem80);
+                _elem88 = iprot.readString();
+                struct.acceptFilters.add(_elem88);
               }
             }
             struct.setAcceptFiltersIsSet(true);
           }
           if (incoming.get(5)) {
             {
-              com.jetbrains.cef.remote.thrift.protocol.TList _list82 = iprot.readListBegin(com.jetbrains.cef.remote.thrift.protocol.TType.STRING);
-              struct.acceptExtensions = new java.util.ArrayList<java.lang.String>(_list82.size);
-              @com.jetbrains.cef.remote.thrift.annotation.Nullable java.lang.String _elem83;
-              for (int _i84 = 0; _i84 < _list82.size; ++_i84)
+              com.jetbrains.cef.remote.thrift.protocol.TList _list90 = iprot.readListBegin(com.jetbrains.cef.remote.thrift.protocol.TType.STRING);
+              struct.acceptExtensions = new java.util.ArrayList<java.lang.String>(_list90.size);
+              @com.jetbrains.cef.remote.thrift.annotation.Nullable java.lang.String _elem91;
+              for (int _i92 = 0; _i92 < _list90.size; ++_i92)
               {
-                _elem83 = iprot.readString();
-                struct.acceptExtensions.add(_elem83);
+                _elem91 = iprot.readString();
+                struct.acceptExtensions.add(_elem91);
               }
             }
             struct.setAcceptExtensionsIsSet(true);
           }
           if (incoming.get(6)) {
             {
-              com.jetbrains.cef.remote.thrift.protocol.TList _list85 = iprot.readListBegin(com.jetbrains.cef.remote.thrift.protocol.TType.STRING);
-              struct.acceptDescriptions = new java.util.ArrayList<java.lang.String>(_list85.size);
-              @com.jetbrains.cef.remote.thrift.annotation.Nullable java.lang.String _elem86;
-              for (int _i87 = 0; _i87 < _list85.size; ++_i87)
+              com.jetbrains.cef.remote.thrift.protocol.TList _list93 = iprot.readListBegin(com.jetbrains.cef.remote.thrift.protocol.TType.STRING);
+              struct.acceptDescriptions = new java.util.ArrayList<java.lang.String>(_list93.size);
+              @com.jetbrains.cef.remote.thrift.annotation.Nullable java.lang.String _elem94;
+              for (int _i95 = 0; _i95 < _list93.size; ++_i95)
               {
-                _elem86 = iprot.readString();
-                struct.acceptDescriptions.add(_elem86);
+                _elem94 = iprot.readString();
+                struct.acceptDescriptions.add(_elem94);
               }
             }
             struct.setAcceptDescriptionsIsSet(true);
