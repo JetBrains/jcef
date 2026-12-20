@@ -7,6 +7,7 @@
 #pragma once
 
 #include <jni.h>
+#include <vector>
 
 #include "include/cef_display_handler.h"
 
@@ -23,6 +24,8 @@ class DisplayHandler : public CefDisplayHandler {
                        const CefString& url) override;
   void OnTitleChange(CefRefPtr<CefBrowser> browser,
                      const CefString& title) override;
+  void OnFaviconURLChange(CefRefPtr<CefBrowser> browser,
+                         const std::vector<CefString>& icon_urls) override;
   void OnFullscreenModeChange(CefRefPtr<CefBrowser> browser,
                               bool fullscreen) override;
   bool OnTooltip(CefRefPtr<CefBrowser> browser, CefString& text) override;

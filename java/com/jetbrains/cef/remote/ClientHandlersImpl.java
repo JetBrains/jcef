@@ -317,6 +317,16 @@ public class ClientHandlersImpl implements ClientHandlers.Iface {
     }
 
     @Override
+    public void DisplayHandler_OnFaviconURLChange(int bid, List<String> icon_urls) {
+        RemoteBrowser browser = getRemoteBrowser(bid);
+        if (browser == null) return;
+        CefDisplayHandler dh = browser.getOwner().getDisplayHandler();
+        if (dh == null) return;
+
+        dh.onFaviconURLChange(browser, icon_urls);
+    }
+
+    @Override
     public void DisplayHandler_OnFullscreenModeChange(int bid, boolean fullscreen) {
         RemoteBrowser browser = getRemoteBrowser(bid);
         if (browser == null) return;
