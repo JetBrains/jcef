@@ -112,6 +112,21 @@ void DisplayHandler::OnTitleChange(CefRefPtr<CefBrowser> browser,
                        jbrowser.get(), jtitle.get());
 }
 
+void DisplayHandler::OnFaviconURLChange(
+    CefRefPtr<CefBrowser> browser,
+    const std::vector<CefString>& icon_urls) {
+  ScopedJNIEnv env;
+  if (!env)
+    return;
+
+  ScopedJNIBrowser jbrowser(env, browser);
+  ScopedJNIObjectLocal jiconUrls(env, NewJNIStringVector(env, icon_urls));
+
+  JNI_CALL_VOID_METHOD(env, handle_, "onFaviconURLChange",
+                       "(Lorg/cef/browser/CefBrowser;Ljava/util/List;)V",
+                       jbrowser.get(), jiconUrls.get());
+}
+
 void DisplayHandler::OnFullscreenModeChange(CefRefPtr<CefBrowser> browser,
                                             bool fullscreen) {
   ScopedJNIEnv env;

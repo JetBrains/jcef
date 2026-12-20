@@ -25,6 +25,19 @@ void RemoteDisplayHandler::OnTitleChange(CefRefPtr<CefBrowser> browser,
   });
 }
 
+void RemoteDisplayHandler::OnFaviconURLChange(
+    CefRefPtr<CefBrowser> browser,
+    const std::vector<CefString>& icon_urls) {
+  FIND_BID_OR_RETURN();
+  std::vector<std::string> urls;
+  urls.reserve(icon_urls.size());
+  for (const auto& icon_url : icon_urls)
+    urls.push_back(icon_url.ToString());
+  myService->exec([&](const JavaService& s) {
+    s->DisplayHandler_OnFaviconURLChange(bid, urls);
+  });
+}
+
 void RemoteDisplayHandler::OnFullscreenModeChange(CefRefPtr<CefBrowser> browser,
                               bool fullscreen) {
   FIND_BID_OR_RETURN();
